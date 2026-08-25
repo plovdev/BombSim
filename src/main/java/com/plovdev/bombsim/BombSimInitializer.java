@@ -42,7 +42,7 @@ public class BombSimInitializer {
         log.info("Setuping effects");
         addLight(root);
         applyFilters(fpp, root);
-        initSky(assetManager, root);
+        //initSky(assetManager, root);
 
         log.info("Creating sparks");
         createSparkEmitter(new Vector3f(0f, 0f, 0f), root, assetManager, "BombSpark1");

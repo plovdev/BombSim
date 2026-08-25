@@ -22,16 +22,16 @@ public class BombTextControl extends AbstractControl {
     private Node model;
     private BombTextControl textControl;
 
-    private int visibleChars = 10;
+    private int visibleChars = 9;
     private int start = 0;
     private int end = visibleChars;
     private int tick = 1;
 
     public BombTextControl(@NonNull AssetManager assetManager) {
-        BitmapFont font = assetManager.loadFont("Interface/Fonts/Default.fnt");
+        BitmapFont font = assetManager.loadFont("assets/Interface/Fonts/DS_Digi.fnt");
         font.setRightToLeft(false);
         text = new BitmapText(font);
-        text.setSize(0.3f);
+        text.setSize(0.366f);
         text.setQueueBucket(RenderQueue.Bucket.Transparent);
         text.setColor(ColorRGBA.Black);
     }
@@ -52,9 +52,9 @@ public class BombTextControl extends AbstractControl {
 
     private @NonNull Vector3f calculateTextPosition() {
         Vector3f textPos = display.getLocalTranslation();
-        float x = textPos.x - 0.825f;
-        float y = textPos.y + 0.97f;
-        float z = textPos.z + 0.724f;
+        float x = textPos.x - 1f;
+        float y = textPos.y + 1.025f;
+        float z = textPos.z + 0.73f;
         return new Vector3f(x, y, z);
     }
 

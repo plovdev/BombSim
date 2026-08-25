@@ -20,10 +20,10 @@ public class BombTimerControl extends AbstractControl {
     private Node bombModel;
 
     public BombTimerControl(@NonNull AssetManager assetManager) {
-        BitmapFont font = assetManager.loadFont("Interface/Fonts/Default.fnt");
+        BitmapFont font = assetManager.loadFont("assets/Interface/Fonts/DS_Digi.fnt");
         font.setRightToLeft(false);
         timerText = new BitmapText(font);
-        timerText.setSize(0.25f);
+        timerText.setSize(0.33f);
         timerText.setQueueBucket(RenderQueue.Bucket.Transparent);
         timerText.setColor(ColorRGBA.Black);
     }
@@ -40,8 +40,8 @@ public class BombTimerControl extends AbstractControl {
 
     private @NonNull Vector3f calculateTextPosition() {
         Vector3f textPos = display.getLocalTranslation();
-        float x = textPos.x + 0.5f;
-        float y = textPos.y + 0.945f;
+        float x = textPos.x + 0.35f;
+        float y = textPos.y + 0.98f;
         float z = textPos.z + 0.724f;
         return new Vector3f(x, y, z);
     }

@@ -260,10 +260,10 @@ public class BombControl extends AbstractControl {
     private void switchState(boolean plant) {
         if (plant) {
             plantedAppState.plant();
-            textControl.setVisibleChars(8);
+            textControl.setVisibleChars(7);
         } else {
             plantedAppState.dDefuse();
-            textControl.setVisibleChars(10);
+            textControl.setVisibleChars(9);
         }
     }
 
