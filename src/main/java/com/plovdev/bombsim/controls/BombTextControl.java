@@ -20,11 +20,10 @@ public class BombTextControl extends AbstractControl {
     private final StringBuilder characters = new StringBuilder();
 
     private Node model;
-    private BombTextControl textControl;
 
     private int visibleChars = 9;
     private int start = 0;
-    private int end = visibleChars;
+    private int end = 0;
     private int tick = 1;
 
     public BombTextControl(@NonNull AssetManager assetManager) {
@@ -44,6 +43,8 @@ public class BombTextControl extends AbstractControl {
 
         displayNode.attachChild(text);
         displayNode.setLocalTranslation(calculateTextPosition());
+
+        end = Math.min(visibleChars, characters.length());
     }
 
     public void updateController(String text) {
@@ -63,7 +64,8 @@ public class BombTextControl extends AbstractControl {
     }
 
     public void setStart(int start) {
-        this.start = start;
+        this.start = Math.max(0, Math.min(start, characters.length() - 1));
+        this.end = Math.min(this.start + visibleChars, characters.length());
     }
 
     public int getEnd() {
@@ -71,7 +73,8 @@ public class BombTextControl extends AbstractControl {
     }
 
     public void setEnd(int end) {
-        this.end = end;
+        this.end = Math.max(visibleChars, Math.min(end, characters.length()));
+        this.start = Math.max(0, this.end - visibleChars);
     }
 
     public int getTick() {
@@ -79,7 +82,7 @@ public class BombTextControl extends AbstractControl {
     }
 
     public void setTick(int tick) {
-        this.tick = tick;
+        this.tick = Math.max(1, tick);
     }
 
     public int getVisibleChars() {
@@ -87,14 +90,22 @@ public class BombTextControl extends AbstractControl {
     }
 
     public void setVisibleChars(int visibleChars) {
-        this.visibleChars = visibleChars;
+        this.visibleChars = Math.max(1, visibleChars);
         updateBombText();
     }
 
     public void addText(@NonNull String text) {
         characters.append(text);
+        if (characters.length() <= visibleChars) {
+            start = 0;
+            end = characters.length();
+        } else {
+            if (end == characters.length() - text.length()) {
+                start = Math.max(0, characters.length() - visibleChars);
+                end = characters.length();
+            }
+        }
         updateBombText();
-        next();
     }
 
     public String getChars() {
@@ -103,17 +114,29 @@ public class BombTextControl extends AbstractControl {
 
     public void removeText(int s, int e) {
         characters.delete(s, e);
+        start = Math.max(0, Math.min(start, characters.length() - 1));
+        end = Math.min(start + visibleChars, characters.length());
         updateBombText();
     }
 
     public void clear() {
         characters.setLength(0);
+        start = 0;
+        end = 0;
         updateBombText();
     }
 
     public synchronized void updateBombText() {
-        String buildedText = characters.substring(0, Math.min(characters.length(), visibleChars));
-        text.setText(buildedText);
+        if (characters.isEmpty()) {
+            text.setText("");
+            return;
+        }
+
+        start = Math.max(0, Math.min(start, characters.length() - 1));
+        end = Math.min(start + visibleChars, characters.length());
+
+        String visibleText = characters.substring(start, end);
+        text.setText(visibleText);
     }
 
     public void paginateText() {
@@ -121,36 +144,76 @@ public class BombTextControl extends AbstractControl {
     }
 
     public synchronized void paginateText(int start, int end) {
-        int size = characters.length();
-        String chars = characters.substring(start, Math.min(size, end));
-        if (chars.length() < visibleChars) return;
+        if (characters.isEmpty()) {
+            text.setText("");
+            return;
+        }
+
+        this.start = Math.max(0, Math.min(start, characters.length() - 1));
+        this.end = Math.min(this.start + visibleChars, characters.length());
+
+        String chars = characters.substring(this.start, this.end);
         text.setText(chars);
     }
 
     public void next() {
-        int chLength = characters.length();
-        if (chLength <= visibleChars) return;
+        if (characters.length() <= visibleChars) {
+            start = 0;
+            end = characters.length();
+            updateBombText();
+            return;
+        }
 
-        setStart(Math.min(chLength, getStart() + tick));
-        setEnd(getEnd() + tick);
+        int newStart = Math.min(characters.length() - visibleChars, start + tick);
+        int newEnd = Math.min(characters.length(), newStart + visibleChars);
+
+        if (newStart >= characters.length() - visibleChars) {
+            newStart = characters.length() - visibleChars;
+            newEnd = characters.length();
+        }
+
+        start = newStart;
+        end = newEnd;
         paginateText();
     }
 
     public void previos() {
-        if (characters.length() <= visibleChars) return;
+        if (characters.length() <= visibleChars) {
+            start = 0;
+            end = characters.length();
+            updateBombText();
+            return;
+        }
 
-        setStart(Math.max(0, getStart() - tick));
-        setEnd(Math.max(visibleChars, (getEnd() - tick)));
+        int newStart = Math.max(0, start - tick);
+        int newEnd = Math.min(characters.length(), newStart + visibleChars);
+
+        if (newStart == 0) {
+            newEnd = visibleChars;
+        }
+
+        start = newStart;
+        end = newEnd;
         paginateText();
     }
 
     public synchronized void reverse() {
         characters.reverse();
+        start = 0;
+        end = Math.min(visibleChars, characters.length());
         updateBombText();
     }
 
     public synchronized void delete() {
         if (characters.isEmpty()) return;
+
+        if (characters.length() - 1 < end) {
+            end = Math.max(0, end - 1);
+            if (start > end) {
+                start = Math.max(0, end - visibleChars + 1);
+            }
+        }
+
         characters.deleteCharAt(characters.length() - 1);
         updateBombText();
     }

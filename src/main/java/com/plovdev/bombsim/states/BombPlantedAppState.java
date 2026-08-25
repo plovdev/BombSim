@@ -110,21 +110,20 @@ public class BombPlantedAppState extends BaseAppState {
     protected void onDisable() {
     }
 
-    public void dDefuse() {
-        log.info("Defusing the bomb");
-        isNeedDefuse = true;
-    }
-
     public void aDefuse() {
-        audioManager.playADefuse(rootNode);
-        callbackTimer = 5;
-        defuse();
+
     }
 
-    private void defuse() {
+    public void defuse() {
+        audioManager.playADefuse(rootNode);
         reset();
+        callbackTimer = 5;
         canCallbackTriggs = true;
         log.info("Bomb has been defused.");
+    }
+
+    public boolean isActive() {
+        return isActive;
     }
 
     @Override
@@ -164,15 +163,6 @@ public class BombPlantedAppState extends BaseAppState {
                 ticksTimer = 0;
                 audioManager.playTick(bombNode);
                 enableDiodLight();
-            }
-        }
-
-        if (isNeedDefuse) {
-            defuseTimeLeft -= tpf;
-            if (defuseTimeLeft <= 0) {
-                audioManager.playDDefuse(rootNode);
-                defuse();
-                callbackTimer = 5;
             }
         }
     }

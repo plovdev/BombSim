@@ -76,6 +76,11 @@
             <artifactId>jme3-niftygui</artifactId>
             <version>${jme.version}</version>
         </dependency>
+        <dependency>
+            <groupId>org.jmonkeyengine</groupId>
+            <artifactId>jme3-testdata</artifactId>
+            <version>3.9.0-stable</version>
+        </dependency>
 
         <dependency>
             <groupId>ch.qos.logback</groupId>
