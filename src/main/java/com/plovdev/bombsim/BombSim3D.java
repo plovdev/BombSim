@@ -5,6 +5,7 @@ import com.jme3.niftygui.NiftyJmeDisplay;
 import com.jme3.post.FilterPostProcessor;
 import com.jme3.post.filters.FadeFilter;
 import com.jme3.scene.Node;
+import com.jme3.scene.Spatial;
 import com.jme3.system.AppSettings;
 import com.plovdev.bombsim.audio.AudioManager;
 import com.plovdev.bombsim.controls.BombControl;
@@ -43,7 +44,6 @@ public class BombSim3D extends SimpleApplication {
 
     @Override
     public void simpleInitApp() {
-        // Init world
         fpp = new FilterPostProcessor(assetManager);
         fpp.addFilter(statesFade);
         viewPort.addProcessor(fpp);
@@ -86,7 +86,8 @@ public class BombSim3D extends SimpleApplication {
                 bombModel.removeControl(BombControl.class);
                 bombModel.removeFromParent();
             }
-            bombModel = (Node) assetManager.loadModel(path);
+            Spatial bombSpatial = assetManager.loadModel(path);
+            bombModel = (Node) bombSpatial;
             if (bombModel != null) {
                 rootNode.attachChild(bombModel);
                 Utils.prepareModel(bombModel, assetManager);
