@@ -13,11 +13,10 @@ public class Main {
     private static final Logger log = LoggerFactory.getLogger(Main.class);
 
     public static void main(String[] args) {
+        Thread.setDefaultUncaughtExceptionHandler((t, e) -> log.error("Uncaught exception from {}: ", t.getName(), e));
         SplashScreenHandler screenHandler = new SplashScreenHandler();
         GlobalEventManager.registerListener(screenHandler);
         screenHandler.handleSplashScreen();
-
-        System.setProperty("jme3.glsl.forceCore", "true");
 
         LogManager.getLogManager().reset();
         log.info("Starting BombSim");
