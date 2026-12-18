@@ -43,7 +43,7 @@ public class BombWiresControlState extends BaseAppState {
     private BulletAppState bulletState;
     private DynamicAnimControl animControl;
     private PhysicsSpace physicsSpace;
-    private Point2PointJoint bottomAnchor;
+    private final List<Point2PointJoint> bottomAnchors = new ArrayList<>();
 
     @Override
     protected void initialize(@NonNull Application application) {
@@ -65,10 +65,10 @@ public class BombWiresControlState extends BaseAppState {
         ragdollActivated.set(false);
 
         if (bulletState != null && physicsSpace != null) {
-            if (bottomAnchor != null) {
+            for (Point2PointJoint bottomAnchor : bottomAnchors) {
                 physicsSpace.remove(bottomAnchor);
-                bottomAnchor = null;
             }
+            bottomAnchors.clear();
 
             if (animControl != null) {
                 if (animControl.getSpatial() != null) {
@@ -144,8 +144,9 @@ public class BombWiresControlState extends BaseAppState {
             Vector3f worldPivot = bottomWireBody.getPhysicsLocation(null);
             Vector3f pivotInBase = new Vector3f();
             baseBody.getPhysicsRotation(null).inverse().mult(worldPivot.subtract(baseBody.getPhysicsLocation(null)), pivotInBase);
-            this.bottomAnchor = new Point2PointJoint(baseBody, bottomWireBody, pivotInBase, Vector3f.ZERO);
+            Point2PointJoint bottomAnchor = new Point2PointJoint(baseBody, bottomWireBody, pivotInBase, Vector3f.ZERO);
             bulletState.getPhysicsSpace().add(bottomAnchor);
+            bottomAnchors.add(bottomAnchor);
         }
     }
 
