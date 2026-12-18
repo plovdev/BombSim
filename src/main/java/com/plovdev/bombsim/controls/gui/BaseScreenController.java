@@ -2,7 +2,7 @@ package com.plovdev.bombsim.controls.gui;
 
 import com.plovdev.bombsim.browser.BrowserOpener;
 import com.plovdev.bombsim.utils.Globals;
-import com.plovdev.bombsim.utils.Utils;
+import com.plovdev.bombsim.utils.BombUtils;
 import de.lessvoid.nifty.Nifty;
 import de.lessvoid.nifty.screen.Screen;
 import de.lessvoid.nifty.screen.ScreenController;
@@ -41,7 +41,7 @@ public abstract class BaseScreenController implements ScreenController {
     }
 
     public void onHelpClicked() {
-        Globals.VIRTUAL_EXECUTOR.execute(() -> Utils.showHelp(BROWSER_OPENER));
+        Globals.VIRTUAL_EXECUTOR.execute(() -> BombUtils.showHelp(BROWSER_OPENER));
     }
 
     public void openLink(String url) {

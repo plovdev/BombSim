@@ -10,6 +10,7 @@ import com.jme3.system.AppSettings;
 import com.plovdev.bombsim.audio.AudioManager;
 import com.plovdev.bombsim.controls.BombControl;
 import com.plovdev.bombsim.controls.BombTimerControl;
+import com.plovdev.bombsim.controls.BombWiresControlState;
 import com.plovdev.bombsim.events.BombModelChangeEvent;
 import com.plovdev.bombsim.events.CloseSplashScreen;
 import com.plovdev.bombsim.events.GlobalEventManager;
@@ -18,7 +19,7 @@ import com.plovdev.bombsim.states.GameAppState;
 import com.plovdev.bombsim.states.GameScreensUpdaterState;
 import com.plovdev.bombsim.states.MenuAppState;
 import com.plovdev.bombsim.utils.PreferencesStorage;
-import com.plovdev.bombsim.utils.Utils;
+import com.plovdev.bombsim.utils.BombUtils;
 import de.lessvoid.nifty.Nifty;
 import org.jspecify.annotations.NonNull;
 import org.plovdev.eda.reflect.Subscribe;
@@ -37,6 +38,7 @@ public class BombSim3D extends SimpleApplication {
     private MenuAppState menuAppState;
     private GameAppState gameAppState;
     private BombPlantedAppState plantedAppState;
+    private BombWiresControlState wiresControlState;
 
     public BombSim3D(AppSettings settings) {
         setSettings(settings);
@@ -61,12 +63,13 @@ public class BombSim3D extends SimpleApplication {
 
         menuAppState = new MenuAppState(bombModel, nifty);
         gameAppState = new GameAppState(bombModel, nifty);
-        gameAppState.setEnabled(false);
         plantedAppState = new BombPlantedAppState(bombModel, nifty);
+        wiresControlState = new BombWiresControlState(bombModel);
 
         stateManager.attach(menuAppState);
         stateManager.attach(gameAppState);
         stateManager.attach(plantedAppState);
+        stateManager.attach(wiresControlState);
 
         GameScreensUpdaterState gameScreensUpdaterState = new GameScreensUpdaterState(nifty, statesFade);
         GlobalEventManager.registerListener(gameScreensUpdaterState);
@@ -90,7 +93,7 @@ public class BombSim3D extends SimpleApplication {
             bombModel = (Node) bombSpatial;
             if (bombModel != null) {
                 rootNode.attachChild(bombModel);
-                Utils.prepareModel(bombModel, assetManager);
+                BombUtils.prepareModel(bombModel, assetManager);
             }
         } catch (Exception e) {
             log.error("Error to load bomb model: {}", path, e);

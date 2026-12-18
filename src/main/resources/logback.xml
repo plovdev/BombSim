@@ -7,7 +7,7 @@
         </encoder>
     </appender>
 
-    <logger name="com.plovdev.bombsim" level="INFO" additivity="false">
+    <logger name="com.plovdev.bombsim" level="DEBUG" additivity="false">
         <appender-ref ref="CONSOLE"/>
     </logger>
 
