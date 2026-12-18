@@ -2,9 +2,137 @@
 <html lang="en">
 <head>
 	<meta charset="UTF-8">
-	<title>Title</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>BombSim 3 : User Guide</title>
+	<style>
+		body {
+			background-color: #121212;
+			color: #e0e0e0;
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+			line-height: 1.6;
+			max-width: 800px;
+			margin: 0 auto;
+			padding: 32px 20px;
+		}
+		header {
+			border-bottom: 2px solid #d32f2f;
+			padding-bottom: 16px;
+			margin-bottom: 28px;
+		}
+		h1 {
+			margin: 0;
+			font-size: 28px;
+			color: #ffffff;
+		}
+		.subtitle {
+			color: #9e9e9e;
+			font-size: 14px;
+			margin-top: 4px;
+		}
+		h2 {
+			color: #ff5252;
+			font-size: 20px;
+			margin-top: 28px;
+			margin-bottom: 12px;
+		}
+		p {
+			margin-top: 0;
+		}
+		ul {
+			padding-left: 20px;
+		}
+		li {
+			margin-bottom: 8px;
+		}
+		kbd {
+			background-color: #262626;
+			border: 1px solid #424242;
+			border-radius: 4px;
+			padding: 2px 6px;
+			font-family: monospace;
+			font-size: 13px;
+			color: #ffffff;
+		}
+		.badge {
+			display: inline-block;
+			background-color: #332900;
+			color: #ffd54f;
+			border: 1px solid #665200;
+			border-radius: 4px;
+			padding: 1px 6px;
+			font-size: 12px;
+			vertical-align: middle;
+		}
+		footer {
+			margin-top: 40px;
+			padding-top: 16px;
+			border-top: 1px solid #2c2c2c;
+			font-size: 13px;
+			color: #757575;
+		}
+	</style>
 </head>
 <body>
 
+<header>
+	<h1>BombSim 3 : User Guide</h1>
+	<div class="subtitle">Beta</div>
+</header>
+
+<section>
+	<h2>About the Project</h2>
+	<p><strong>BombSim 3</strong> - a 3D bomb defusal simulator from CS:GO, developed on the
+		jMonkeyEngine 3 engine. Your main task - examine the device, stay within the allotted time, and prevent
+		detonation.</p>
+</section>
+
+<section>
+	<h2>Objective</h2>
+	<p>After activating the timer on the bomb's display, a countdown begins. To win, you must complete the
+		defusal procedure before the counter reaches <code>00:00</code>. If time runs out, or you make a
+		critical mistake, an explosion will occur.</p>
+</section>
+
+<section>
+	<h2>Controls</h2>
+	<ul>
+		<li><strong>Camera inspection and rotation:</strong> hold the mouse button to inspect the casing and details
+			of the device from all sides.
+		</li>
+		<li><strong>Zoom in/out:</strong> mouse scroll wheel.</li>
+		<li><strong>Interacting with elements:</strong> <kbd>LMB</kbd> - pressing keys and interacting with active
+			bomb modules.
+		</li>
+		<li><strong>Pause and exit to menu:</strong> <kbd>Esc</kbd> - pauses the timer and opens the main menu.
+			To continue the current session without losing progress, press the <strong>Resume</strong> button.
+		</li>
+	</ul>
+</section>
+
+<section>
+	<h2>Gameplay and Indicators</h2>
+	<ul>
+		<li><strong>Timer display:</strong> shows the time remaining until detonation. As it approaches zero,
+			audio and visual signals become more frequent.
+		</li>
+		<li><strong>Defusal:</strong> performed by interacting with the control panel.</li>
+		<li><strong>Wire mechanics <span class="badge">In Development</span>:</strong> upcoming updates will add
+			the ability to use wire cutters to cut specific detonator circuits. Cutting the wrong wire
+			will result in an instant explosion.
+		</li>
+	</ul>
+</section>
+
+<section>
+	<h2>Password</h2>
+	<p>
+		Default password: <strong>7355608</strong>.
+		A little later, you will be able to change the password in the settings.
+	</p>
+</section>
+
+<footer>
+	<strong>PlovDev 2027</strong> &bull; Engine: jMonkeyEngine 3 &bull; <strong>GPL 2.0</strong>
+</footer>
 </body>
 </html>
