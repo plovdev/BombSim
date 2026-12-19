@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Основная информация -->
+    <key>CFBundleDisplayName</key>
+    <string>BombSim 3</string>
+    <key>CFBundleName</key>
+    <string>BombSim 3</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.plovdev.bombsim</string>
+    <key>CFBundleVersion</key>
+    <string>3.0.0-beta</string>
+    <key>CFBundleShortVersionString</key>
+    <string>3.0.0</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleSignature</key>
+    <string>????</string>
+
+    <!-- Иконка -->
+    <key>CFBundleIconFile</key>
+    <string>BombSim 3.icns</string>
+
+    <!-- Категория в Launchpad -->
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.entertainment</string>
+
+    <!-- Минимальная версия macOS -->
+    <key>LSMinimumSystemVersion</key>
+    <string>10.15.0</string>
+
+    <!-- Главный исполняемый файл -->
+    <key>CFBundleExecutable</key>
+    <string>BombSim 3</string>
+
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSRequiresAquaSystemAppearance</key>
+    <false/>
+    <key>LSUIElement</key>
+    <false/>
+</dict>
+</plist>
