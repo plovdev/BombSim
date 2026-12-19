@@ -262,10 +262,16 @@ public class BombControl extends AbstractControl {
             if (!plantedAppState.isActive()) {
                 plantedAppState.plant();
                 textControl.setVisibleChars(7);
+            } else {
+                log.warn("Bomb already has been planted");
             }
         } else {
-            plantedAppState.defuse();
-            textControl.setVisibleChars(9);
+            if (plantedAppState.isActive()) {
+                plantedAppState.defuse();
+                textControl.setVisibleChars(9);
+            } else {
+                log.warn("Bomb is not active");
+            }
         }
     }
 

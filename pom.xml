@@ -6,7 +6,7 @@
 
     <groupId>com.plovdev</groupId>
     <artifactId>bombsim</artifactId>
-    <version>3.0-SNAPSHOT</version>
+    <version>3.0-beta</version>
 
     <name>BombSim 3.0</name>
     <description>BombSim - is a most cool PlovDev's game project. This is the simulator of CS:GO bomb!</description>
@@ -177,7 +177,7 @@
                             <shadedArtifactAttached>false</shadedArtifactAttached>
                             <outputDirectory>.</outputDirectory>
                             <minimizeJar>false</minimizeJar>
-                            <finalName>BombSim</finalName>
+                            <finalName>BombSim 3</finalName>
                         </configuration>
                     </execution>
                 </executions>
