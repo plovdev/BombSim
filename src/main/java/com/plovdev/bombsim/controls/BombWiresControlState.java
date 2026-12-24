@@ -22,11 +22,13 @@ import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 public class BombWiresControlState extends BaseAppState {
     private static final Logger log = LoggerFactory.getLogger(BombWiresControlState.class);
-    private static final Vector3f WIRES_GRAVITY = new Vector3f(0, -9, 0);
+    private static final Vector3f WIRES_GRAVITY = new Vector3f(0, -5f, 0);
     private static final RangeOfMotion WIRES_MOTION_RANGE = new RangeOfMotion(0.2f, -0.2f, 0.2f, -0.2f, 0.2f, -0.2f);
 
     private SimpleApplication application;
@@ -34,7 +36,7 @@ public class BombWiresControlState extends BaseAppState {
 
     private final AtomicBoolean physicsInitialized = new AtomicBoolean(false);
     private final AtomicBoolean ragdollActivated = new AtomicBoolean(false);
-    private final List<String> wireBoneNames = new ArrayList<>();
+    private final Map<String, List<String>> wireBoneNamesMap = new ConcurrentHashMap<>();
 
     public BombWiresControlState(Node bombNode) {
         this.bombNode = bombNode;
@@ -55,12 +57,14 @@ public class BombWiresControlState extends BaseAppState {
             application.getStateManager().attach(bulletState);
         }
         this.physicsSpace = bulletState.getPhysicsSpace();
+        physicsSpace.setSolverNumIterations(20);
+
         log.info("Bomb wires control state initialize");
     }
 
     @Override
     protected void cleanup(Application application) {
-        wireBoneNames.clear();
+        wireBoneNamesMap.clear();
         physicsInitialized.set(false);
         ragdollActivated.set(false);
 
@@ -74,7 +78,6 @@ public class BombWiresControlState extends BaseAppState {
                 if (animControl.getSpatial() != null) {
                     animControl.getSpatial().removeControl(animControl);
                 }
-                physicsSpace.remove(animControl);
                 animControl = null;
             }
         }
@@ -88,19 +91,20 @@ public class BombWiresControlState extends BaseAppState {
         }
         Spatial riggedNode = skinningControl.getSpatial();
         this.animControl = new DynamicAnimControl();
-        wireBoneNames.clear();
+        wireBoneNamesMap.clear();
 
         for (Joint joint : skinningControl.getArmature().getJointList()) {
             String jointName = joint.getName();
-            if (jointName.startsWith("Wire_") && !jointName.equals("Wire_1")) {
-                wireBoneNames.add(jointName);
-                animControl.link(jointName, 0.2f, WIRES_MOTION_RANGE);
+            if (jointName.startsWith("Wire") && (!jointName.endsWith("_1") && !jointName.endsWith("_2"))) {
+                String key = jointName.substring(0, jointName.indexOf('_'));
+                wireBoneNamesMap.computeIfAbsent(key, k -> new ArrayList<>()).add(jointName);
+                animControl.link(jointName, 0.5f, WIRES_MOTION_RANGE);
             }
         }
 
-        animControl.setIgnoredHops(2);
+        animControl.setIgnoredHops(5);
         animControl.setDamping(0.9f);
-        animControl.setGravity(new Vector3f(0f, -2f, 0f));
+        animControl.setGravity(new Vector3f(0f, -5f, 0f));
 
         riggedNode.addControl(animControl);
         physicsSpace.add(animControl);
@@ -120,12 +124,17 @@ public class BombWiresControlState extends BaseAppState {
 
         if (physicsInitialized.get() && animControl != null && animControl.isReady()) {
             if (ragdollActivated.compareAndSet(false, true)) {
-                if (!wireBoneNames.isEmpty()) {
-                    for (String name : wireBoneNames) {
-                        BoneLink link = animControl.findBoneLink(name);
-                        if (link != null) {
-                            link.setDynamic(WIRES_GRAVITY);
-                            link.getRigidBody().setDamping(0.9f, 0.9f);
+                if (!wireBoneNamesMap.isEmpty()) {
+                    animControl.getTorsoLink().getRigidBody().setContactResponse(false);
+                    for (String name : wireBoneNamesMap.keySet()) {
+                        List<String> bonesNames = wireBoneNamesMap.get(name);
+                        for (String jointName : wireBoneNamesMap.get(name)) {
+                            BoneLink link = animControl.findBoneLink(jointName);
+                            if (link != null) {
+                                link.getRigidBody().setContactResponse(false);
+                                link.setDynamic(WIRES_GRAVITY);
+                                link.getRigidBody().setDamping(0.95f, 0.98f);
+                            }
                         }
                     }
                     log.info("Wires control has been started");
@@ -136,8 +145,15 @@ public class BombWiresControlState extends BaseAppState {
     }
 
     private void setupBottomAnchor() {
-        String lastBoneName = wireBoneNames.getLast();
         PhysicsRigidBody baseBody = animControl.getTorsoLink().getRigidBody();
+
+        for (String name : wireBoneNamesMap.keySet()) {
+            List<String> bones = wireBoneNamesMap.get(name);
+            setupBottomBone(baseBody, bones.getLast());
+        }
+    }
+
+    private void setupBottomBone(PhysicsRigidBody baseBody, String lastBoneName) {
         BoneLink lastLink = animControl.findBoneLink(lastBoneName);
         if (lastLink != null) {
             PhysicsRigidBody bottomWireBody = lastLink.getRigidBody();

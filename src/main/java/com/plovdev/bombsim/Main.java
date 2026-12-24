@@ -18,7 +18,7 @@ public class Main {
         GlobalEventManager.registerListener(screenHandler);
         screenHandler.handleSplashScreen();
 
-        LogManager.getLogManager().reset();
+        //LogManager.getLogManager().reset();
         log.info("Starting BombSim");
 
         startEngine();
