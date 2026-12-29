@@ -38,7 +38,7 @@
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <jme.version>3.9.0-stable</jme.version>
+        <jme.version>3.10.0-stable</jme.version>
         <logback.version>1.5.32</logback.version>
         <eda.version>1.1</eda.version>
         <jspecify.version>1.0.0</jspecify.version>

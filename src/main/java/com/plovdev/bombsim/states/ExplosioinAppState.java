@@ -16,23 +16,17 @@ import com.jme3.math.Vector3f;
 import com.jme3.scene.Node;
 import com.plovdev.bombsim.audio.AudioManager;
 import com.plovdev.bombsim.states.firework.Firework;
+import com.plovdev.bombsim.utils.Globals;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayDeque;
 import java.util.Iterator;
 import java.util.Queue;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
 
 public class ExplosioinAppState extends BaseAppState {
     private static final int MAXIMUM_FIREWORKS = 5;
     private static final ColorRGBA[] PALLETE = {ColorRGBA.Red, ColorRGBA.Green, ColorRGBA.Blue, ColorRGBA.Yellow, ColorRGBA.Cyan, ColorRGBA.Magenta, ColorRGBA.Orange};
-    private static final ScheduledExecutorService explodeDisablerExecutor = Executors.newSingleThreadScheduledExecutor(r -> {
-        Thread thread = new Thread(r, "explode-disabler");
-        thread.setDaemon(true);
-        return thread;
-    });
+
 
     private final Queue<Firework> activeFireworks;
 
@@ -113,12 +107,12 @@ public class ExplosioinAppState extends BaseAppState {
     private void explodeFirework(@NonNull Firework firework) {
         ParticleEmitter explode = createExplosionEmitter("EXPLODE-" + firework.name(), firework.getCurrentPosition());
         AudioNode explosion = audioManager.createFireworkExplosion(explode);
-        explodeDisablerExecutor.schedule(() -> application.enqueue(() -> {
+        Globals.schedule(() -> application.enqueue(() -> {
             explode.killAllParticles();
             rootNode.detachChild(explode);
             explosion.stop();
             rootNode.detachChild(explosion);
-        }), (int) Math.ceil(explode.getHighLife()), TimeUnit.SECONDS);
+        }), explode.getHighLife());
     }
 
     private @NonNull ParticleEmitter createExplosionEmitter(String name, Vector3f position) {

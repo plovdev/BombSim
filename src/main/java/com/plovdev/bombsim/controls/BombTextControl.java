@@ -20,6 +20,7 @@ public class BombTextControl extends AbstractControl {
     private final StringBuilder characters = new StringBuilder();
 
     private Node model;
+    private boolean isLocked = false;
 
     private int visibleChars = 9;
     private int start = 0;
@@ -45,10 +46,6 @@ public class BombTextControl extends AbstractControl {
         displayNode.setLocalTranslation(calculateTextPosition());
 
         end = Math.min(visibleChars, characters.length());
-    }
-
-    public void updateController(String text) {
-        addText(text);
     }
 
     private @NonNull Vector3f calculateTextPosition() {
@@ -95,6 +92,7 @@ public class BombTextControl extends AbstractControl {
     }
 
     public void addText(@NonNull String text) {
+        if (isLocked) return;
         characters.append(text);
         if (characters.length() <= visibleChars) {
             start = 0;
@@ -113,6 +111,7 @@ public class BombTextControl extends AbstractControl {
     }
 
     public void removeText(int s, int e) {
+        if (isLocked) return;
         characters.delete(s, e);
         start = Math.max(0, Math.min(start, characters.length() - 1));
         end = Math.min(start + visibleChars, characters.length());
@@ -120,13 +119,15 @@ public class BombTextControl extends AbstractControl {
     }
 
     public void clear() {
+        if (isLocked) return;
         characters.setLength(0);
         start = 0;
         end = 0;
         updateBombText();
     }
 
-    public synchronized void updateBombText() {
+    private synchronized void updateBombText() {
+        if (isLocked) return;
         if (characters.isEmpty()) {
             text.setText("");
             return;
@@ -144,6 +145,7 @@ public class BombTextControl extends AbstractControl {
     }
 
     public synchronized void paginateText(int start, int end) {
+        if (isLocked) return;
         if (characters.isEmpty()) {
             text.setText("");
             return;
@@ -157,6 +159,7 @@ public class BombTextControl extends AbstractControl {
     }
 
     public void next() {
+        if (isLocked) return;
         if (characters.length() <= visibleChars) {
             start = 0;
             end = characters.length();
@@ -178,6 +181,7 @@ public class BombTextControl extends AbstractControl {
     }
 
     public void previos() {
+        if (isLocked) return;
         if (characters.length() <= visibleChars) {
             start = 0;
             end = characters.length();
@@ -198,6 +202,7 @@ public class BombTextControl extends AbstractControl {
     }
 
     public synchronized void reverse() {
+        if (isLocked) return;
         characters.reverse();
         start = 0;
         end = Math.min(visibleChars, characters.length());
@@ -205,6 +210,7 @@ public class BombTextControl extends AbstractControl {
     }
 
     public synchronized void delete() {
+        if (isLocked) return;
         if (characters.isEmpty()) return;
 
         if (characters.length() - 1 < end) {
@@ -216,6 +222,14 @@ public class BombTextControl extends AbstractControl {
 
         characters.deleteCharAt(characters.length() - 1);
         updateBombText();
+    }
+
+    public boolean isLocked() {
+        return isLocked;
+    }
+
+    public void setLocked(boolean locked) {
+        isLocked = locked;
     }
 
     @Override

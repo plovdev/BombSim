@@ -4,6 +4,7 @@ import com.jme3.anim.AnimComposer;
 import com.jme3.app.Application;
 import com.jme3.app.state.AppStateManager;
 import com.jme3.asset.AssetManager;
+import com.jme3.audio.AudioNode;
 import com.jme3.collision.CollisionResults;
 import com.jme3.input.InputManager;
 import com.jme3.input.MouseInput;
@@ -26,6 +27,7 @@ import com.plovdev.bombsim.audio.AudioManager;
 import com.plovdev.bombsim.events.GlobalEventManager;
 import com.plovdev.bombsim.events.SensitivityChangeEvent;
 import com.plovdev.bombsim.states.BombPlantedAppState;
+import com.plovdev.bombsim.utils.Globals;
 import com.plovdev.bombsim.utils.PreferencesStorage;
 import org.jspecify.annotations.NonNull;
 import org.plovdev.eda.reflect.Subscribe;
@@ -162,7 +164,7 @@ public class BombControl extends AbstractControl {
         }
 
         if (enabled) {
-            textControl.updateController(bombText);
+            textControl.addText(bombText);
             bombModel.setLocalRotation(bombRotation);
             updateCamera();
         } else {
@@ -251,7 +253,7 @@ public class BombControl extends AbstractControl {
         }
 
         String inputText = textControl.getChars();
-        textControl.updateController(num);
+        textControl.addText(num);
         audioManager.playButtonClick(clicked);
 
         if (num.equals("*") || num.equals("#")) {
@@ -261,8 +263,25 @@ public class BombControl extends AbstractControl {
                 switchState(num.equals("#"));
             } else {
                 log.warn("Incorrect password entered: {}", inputText);
+                bombWrong("BAD_PASS");
             }
         }
+    }
+
+    private void bombWrong(String label) {
+        if (label != null) {
+            textControl.addText(label);
+            textControl.setLocked(true);
+        }
+        AudioNode wrong = audioManager.playTick(bombModel);
+        Globals.schedule(() -> {
+            if (label != null) {
+                textControl.setLocked(false);
+                textControl.clear();
+            }
+            wrong.stop();
+            bombModel.detachChild(wrong);
+        }, wrong.getAudioData().getDuration());
     }
 
     private void switchState(boolean plant) {
@@ -272,6 +291,7 @@ public class BombControl extends AbstractControl {
                 textControl.setVisibleChars(7);
             } else {
                 log.warn("Bomb already has been planted");
+                bombWrong(null);
             }
         } else {
             if (plantedAppState.isActive()) {
@@ -279,6 +299,7 @@ public class BombControl extends AbstractControl {
                 textControl.setVisibleChars(9);
             } else {
                 log.warn("Bomb is not active");
+                bombWrong("BAD_STATE");
             }
         }
     }

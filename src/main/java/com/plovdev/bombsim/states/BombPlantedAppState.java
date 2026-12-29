@@ -131,6 +131,7 @@ public class BombPlantedAppState extends BaseAppState {
         reset();
         callbackTimer = 5;
         canCallbackTriggs = true;
+        CAN_CONTROL.set(false);
         log.info("Bomb has been defused.");
     }
 
@@ -193,7 +194,7 @@ public class BombPlantedAppState extends BaseAppState {
     }
 
     public void reset() {
-        timeLeft = TOTAL_TIME;
+        timeLeft = TOTAL_TIME + 1;
         bombTimer = TOTAL_TIME;
         ticksTimer = 0;
         secondsTimer = 0;

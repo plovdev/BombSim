@@ -30,9 +30,9 @@ public class AudioManager extends BaseAppState {
         play(assetManager, root, null, null, "assets/Sounds/d-defused.wav", AudioData.DataType.Buffer, false, 1);
     }
 
-    public void playTick(@NonNull Node bomb) {
+    public AudioNode playTick(@NonNull Node bomb) {
         if (assetManager == null) throw new IllegalStateException("AssetManager is null");
-        play(assetManager, bomb, bomb.getLocalTranslation(), null, "assets/Sounds/bomb-tick.wav", AudioData.DataType.Buffer, false, 1);
+        return play(assetManager, bomb, bomb.getLocalTranslation(), null, "assets/Sounds/bomb-tick.wav", AudioData.DataType.Buffer, false, 1);
     }
 
     public void playButtonClick(@NonNull Spatial button) {

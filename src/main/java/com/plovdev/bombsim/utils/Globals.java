@@ -4,12 +4,15 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import java.util.concurrent.*;
 
 public final class Globals {
     public static final ExecutorService VIRTUAL_EXECUTOR = Executors.newVirtualThreadPerTaskExecutor();
+    private static final ScheduledExecutorService SCHEDULED_EXECUTOR_SERVICE = Executors.newScheduledThreadPool(5, r -> {
+        Thread thread = new Thread(r, "bombsim-scheduler");
+        thread.setDaemon(true);
+        return thread;
+    });
     private static final List<Runnable> SHUTDOWN_HOOKS = new CopyOnWriteArrayList<>();
     private static final Logger log = LoggerFactory.getLogger(Globals.class);
 
@@ -37,5 +40,9 @@ public final class Globals {
             log.error("Sleeping error: ", e);
             Thread.currentThread().interrupt();
         }
+    }
+
+    public static void schedule(Runnable run, float seconds) {
+        SCHEDULED_EXECUTOR_SERVICE.schedule(run, (int) Math.ceil(seconds), TimeUnit.SECONDS);
     }
 }
