@@ -8,6 +8,7 @@ import com.jme3.input.KeyInput;
 import com.jme3.input.controls.ActionListener;
 import com.jme3.input.controls.KeyTrigger;
 import com.jme3.post.filters.FadeFilter;
+import com.plovdev.bombsim.BombSim3D;
 import com.plovdev.bombsim.events.BombLoopFinished;
 import com.plovdev.bombsim.events.GameStateChangeEvent;
 import com.plovdev.bombsim.events.GlobalEventManager;
@@ -28,7 +29,7 @@ public class GameScreensUpdaterState extends BaseAppState {
     private final AtomicBoolean isBombLoopFinished = new AtomicBoolean(true); // С начала будет новая игра же
 
     private final ActionListener btmListener = (name, isPressed, tpf) -> {
-        if (!isEnabled()) return;
+        if (!isEnabled() || !BombSim3D.CAN_CONTROL.get()) return;
         if (isPressed) {
             GlobalEventManager.broadcastEvent(new GameStateChangeEvent(GameStateChangeEvent.GameState.MENU));
         }

@@ -4,6 +4,8 @@ import com.jme3.app.Application;
 import com.jme3.app.state.BaseAppState;
 import com.jme3.asset.AssetManager;
 import com.jme3.audio.AudioData;
+import com.jme3.audio.AudioNode;
+import com.jme3.effect.ParticleEmitter;
 import com.jme3.scene.Node;
 import com.jme3.scene.Spatial;
 import org.jspecify.annotations.NonNull;
@@ -39,8 +41,15 @@ public class AudioManager extends BaseAppState {
     }
 
     public void playExplode(@NonNull Node bomb) {
-        if (assetManager == null) throw new IllegalStateException("AssetManager is null");
-        play(assetManager, bomb, bomb.getLocalTranslation(), null, "assets/Sounds/explode.wav", AudioData.DataType.Buffer, false, 10);
+        play(assetManager, bomb, bomb.getLocalTranslation(), null, "assets/Sounds/explode.wav", AudioData.DataType.Buffer, false, 1);
+    }
+
+    public AudioNode createTrailAudio(@NonNull ParticleEmitter trail) {
+        return play(assetManager, trail.getParent(), trail.getLocalTranslation(), null, "assets/Sounds/firework-start.wav", AudioData.DataType.Buffer, false, 0.67f);
+    }
+
+    public AudioNode createFireworkExplosion(@NonNull ParticleEmitter expl) {
+        return play(assetManager, expl.getParent(), expl.getLocalTranslation(), null, "assets/Sounds/firework-explosion.wav", AudioData.DataType.Buffer, false, 1);
     }
 
     @Override

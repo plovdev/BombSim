@@ -14,10 +14,7 @@ import com.plovdev.bombsim.controls.BombWiresControlState;
 import com.plovdev.bombsim.events.BombModelChangeEvent;
 import com.plovdev.bombsim.events.CloseSplashScreen;
 import com.plovdev.bombsim.events.GlobalEventManager;
-import com.plovdev.bombsim.states.BombPlantedAppState;
-import com.plovdev.bombsim.states.GameAppState;
-import com.plovdev.bombsim.states.GameScreensUpdaterState;
-import com.plovdev.bombsim.states.MenuAppState;
+import com.plovdev.bombsim.states.*;
 import com.plovdev.bombsim.utils.PreferencesStorage;
 import com.plovdev.bombsim.utils.BombUtils;
 import de.lessvoid.nifty.Nifty;
@@ -26,8 +23,12 @@ import org.plovdev.eda.reflect.Subscribe;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.concurrent.atomic.AtomicBoolean;
+
 public class BombSim3D extends SimpleApplication {
     private static final Logger log = LoggerFactory.getLogger(BombSim3D.class);
+
+    public static final AtomicBoolean CAN_CONTROL = new AtomicBoolean(true);
 
     private final FadeFilter statesFade = new FadeFilter(1);
     private Nifty nifty;
@@ -39,6 +40,7 @@ public class BombSim3D extends SimpleApplication {
     private GameAppState gameAppState;
     private BombPlantedAppState plantedAppState;
     private BombWiresControlState wiresControlState;
+    private ExplosioinAppState explosioinState;
 
     public BombSim3D(AppSettings settings) {
         setSettings(settings);
@@ -65,11 +67,13 @@ public class BombSim3D extends SimpleApplication {
         gameAppState = new GameAppState(bombModel, nifty);
         plantedAppState = new BombPlantedAppState(bombModel, nifty);
         wiresControlState = new BombWiresControlState(bombModel);
+        explosioinState = new ExplosioinAppState();
 
         stateManager.attach(menuAppState);
         stateManager.attach(gameAppState);
         stateManager.attach(plantedAppState);
         stateManager.attach(wiresControlState);
+        stateManager.attach(explosioinState);
 
         GameScreensUpdaterState gameScreensUpdaterState = new GameScreensUpdaterState(nifty, statesFade);
         GlobalEventManager.registerListener(gameScreensUpdaterState);

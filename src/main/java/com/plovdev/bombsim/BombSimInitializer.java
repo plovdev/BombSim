@@ -5,6 +5,7 @@ import com.jme3.asset.AssetManager;
 import com.jme3.audio.AudioData;
 import com.jme3.effect.ParticleEmitter;
 import com.jme3.effect.ParticleMesh;
+import com.jme3.effect.shapes.EmitterBoxShape;
 import com.jme3.light.AmbientLight;
 import com.jme3.light.DirectionalLight;
 import com.jme3.material.Material;
@@ -45,11 +46,7 @@ public class BombSimInitializer {
         //initSky(assetManager, root);
 
         log.info("Creating sparks");
-        createSparkEmitter(new Vector3f(0f, 0f, 0f), root, assetManager, "BombSpark1");
-        createSparkEmitter(new Vector3f(6.5f, 7.5f, 0f), root, assetManager, "BombSpark2");
-        createSparkEmitter(new Vector3f(-6.5f, -7.5f, 0f), root, assetManager, "BombSpark3");
-        createSparkEmitter(new Vector3f(6.5f, -7.5f, 0f), root, assetManager, "BombSpark4");
-        createSparkEmitter(new Vector3f(-6.5f, 7.5f, 0f), root, assetManager, "BombSpark4");
+        createSparkEmitter(root, assetManager);
 
         log.info("Loading UI");
         nifty.registerScreenController(new MenuScreenControl(application), new MainScreenControl(), new SettingsScreenControl());
@@ -86,18 +83,19 @@ public class BombSimInitializer {
                 assetManager.loadTexture("assets/Textures/outroom.jpg")));
     }
 
-    private static void createSparkEmitter(Vector3f position, @NonNull Node node, AssetManager assetManager, String name) {
-        ParticleEmitter emitter = new ParticleEmitter(name, ParticleMesh.Type.Triangle, 100);
+    private static void createSparkEmitter(@NonNull Node node, AssetManager assetManager) {
+        ParticleEmitter emitter = new ParticleEmitter("BombSim-sparks", ParticleMesh.Type.Triangle, 400);
         Material sparkMat = new Material(assetManager, "Common/MatDefs/Misc/Particle.j3md");
-        sparkMat.setTexture("Texture", assetManager.loadTexture("assets/Effects/spark.jpg"));
+        sparkMat.setTexture("Texture", assetManager.loadTexture("assets/Effects/snowflake.png")); // assets/Effects/spark.jpg
 
-        emitter.setLocalTranslation(position);
+        emitter.setLocalTranslation(new Vector3f(0, 0, 0));
         emitter.setMaterial(sparkMat);
+        emitter.setShape(new EmitterBoxShape(new Vector3f(-8, -8, -2), new Vector3f(8, 8, 2)));
         emitter.setImagesX(1);
         emitter.setImagesY(1);
         emitter.setSelectRandomImage(true);
         emitter.setRandomAngle(true);
-        emitter.setRotateSpeed(5);
+        emitter.setRotateSpeed(2.5f);
         emitter.getParticleInfluencer().setInitialVelocity(new Vector3f(0.7f, 0.7f, 0.7f));
         emitter.getParticleInfluencer().setVelocityVariation(1);
 //        emitter.setStartColor(ColorRGBA.Yellow);
@@ -110,6 +108,7 @@ public class BombSimInitializer {
         emitter.setLowLife(7);
         emitter.setHighLife(10);
 
+        emitter.updateLogicalState(50);
         node.attachChild(emitter);
     }
 }
