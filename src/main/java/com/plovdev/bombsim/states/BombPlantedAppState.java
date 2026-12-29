@@ -157,7 +157,7 @@ public class BombPlantedAppState extends BaseAppState {
 
         timeLeft -= tpf;
         if (timeLeft <= 0) {
-            bombControl.updateCameraDistance(15);
+            bombControl.resetCameraDistanceAndRotation(15);
             CAN_CONTROL.set(false);
             explosioinState.setEnabled(true);
             reset();
@@ -168,11 +168,11 @@ public class BombPlantedAppState extends BaseAppState {
             secondsTimer += tpf;
             if (secondsTimer >= 1) {
                 secondsTimer = 0;
-                speedScaleFactor += 0.1f;
                 bombTimerControl.updateTimer(bombTimer);
                 bombTimer--;
             }
 
+            speedScaleFactor += 0.1f * tpf;
             ticksTimer += tpf * speedScaleFactor;
             if (ticksTimer >= 1) {
                 ticksTimer = 0;

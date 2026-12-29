@@ -118,8 +118,13 @@ public class BombControl extends AbstractControl {
         distance = Math.max(2, Math.min(newDistance, 20));
     }
 
-    public void updateCameraDistance(float newDistance) {
+    public void resetCameraDistanceAndRotation(float newDistance) {
         distance = Math.max(2, newDistance);
+        rotationX = 0;
+        rotationY = 0;
+
+        bombRotation.set(new Quaternion().fromAngles(0, 0, 0));
+        bombModel.setLocalRotation(bombRotation);
         updateCamera();
     }
 
@@ -182,6 +187,10 @@ public class BombControl extends AbstractControl {
         distance = 10;
         rotationX = 0;
         rotationY = 0;
+
+        textControl.setLocked(false);
+        textControl.clear();
+        textControl.setVisibleChars(9);
 
         bombRotation.set(new Quaternion().fromAngles(0, 0, 0));
         bombModel.setLocalRotation(bombRotation);
