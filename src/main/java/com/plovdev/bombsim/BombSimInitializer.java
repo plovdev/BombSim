@@ -100,8 +100,10 @@ public class BombSimInitializer {
         emitter.setRotateSpeed(5);
         emitter.getParticleInfluencer().setInitialVelocity(new Vector3f(0.7f, 0.7f, 0.7f));
         emitter.getParticleInfluencer().setVelocityVariation(1);
-        emitter.setStartColor(ColorRGBA.Yellow);
-        emitter.setEndColor(ColorRGBA.Red);
+//        emitter.setStartColor(ColorRGBA.Yellow);
+//        emitter.setEndColor(ColorRGBA.Red);
+        emitter.setStartColor(ColorRGBA.White);
+        emitter.setEndColor(ColorRGBA.White);
         emitter.setFacingVelocity(true);
         emitter.setStartSize(0.08f);
         emitter.setEndSize(0.08f);
