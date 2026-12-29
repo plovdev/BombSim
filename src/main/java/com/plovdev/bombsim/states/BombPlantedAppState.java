@@ -2,6 +2,7 @@ package com.plovdev.bombsim.states;
 
 import com.jme3.app.Application;
 import com.jme3.app.SimpleApplication;
+import com.jme3.app.state.AppStateManager;
 import com.jme3.app.state.BaseAppState;
 import com.jme3.asset.AssetManager;
 import com.jme3.input.InputManager;
@@ -13,6 +14,7 @@ import com.jme3.scene.Geometry;
 import com.jme3.scene.Node;
 import com.jme3.texture.Texture;
 import com.plovdev.bombsim.audio.AudioManager;
+import com.plovdev.bombsim.controls.BombControl;
 import com.plovdev.bombsim.controls.BombTimerControl;
 import com.plovdev.bombsim.events.BombLoopFinished;
 import com.plovdev.bombsim.events.GlobalEventManager;
@@ -26,8 +28,10 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
+import static com.plovdev.bombsim.BombSim3D.CAN_CONTROL;
+
 public class BombPlantedAppState extends BaseAppState {
-    private static final int TOTAL_TIME = 40;
+    private static final int TOTAL_TIME = 10;
     private static final Logger log = LoggerFactory.getLogger(BombPlantedAppState.class);
     private static final ScheduledExecutorService diodDisablerExecutor = Executors.newSingleThreadScheduledExecutor(r -> {
         Thread thread = new Thread(r, "diod-disabler");
@@ -55,8 +59,12 @@ public class BombPlantedAppState extends BaseAppState {
     private AssetManager assetManager;
     private Camera camera;
     private AudioManager audioManager;
+    private AppStateManager stateManager;
 
-    private float timeLeft = 41;
+    private ExplosioinAppState explosioinState;
+    private BombControl bombControl;
+
+    private float timeLeft = TOTAL_TIME + 1;
     private float ticksTimer = 0.0f;
     private float secondsTimer = 0.0f;
     private int bombTimer = TOTAL_TIME;
@@ -73,6 +81,7 @@ public class BombPlantedAppState extends BaseAppState {
         this.nifty = nifty;
         this.diod = (Geometry) bombNode.getChild("Diod_0");
         this.diodLight = new PointLight(diod.getLocalTranslation(), ColorRGBA.Red.multLocal(100), 1.5f);
+        diodLight.setEnabled(false);
         this.diodMat = diod.getMaterial();
         this.bombTimerControl = bombNode.getControl(BombTimerControl.class);
     }
@@ -83,11 +92,15 @@ public class BombPlantedAppState extends BaseAppState {
         this.inputManager = application.getInputManager();
         this.assetManager = application.getAssetManager();
         this.camera = application.getCamera();
-        this.audioManager = app.getStateManager().getState(AudioManager.class);
+        this.stateManager = app.getStateManager();
+        this.audioManager = stateManager.getState(AudioManager.class);
+        this.explosioinState = stateManager.getState(ExplosioinAppState.class);
+        this.bombControl = bombNode.getControl(BombControl.class);
         this.rootNode = application.getRootNode();
 
         this.diodOn = assetManager.loadTexture("assets/Textures/light_on.png");
         this.diodOff = assetManager.loadTexture("assets/Textures/light_off.png");
+        rootNode.addLight(diodLight);
     }
 
     @Override
@@ -108,16 +121,13 @@ public class BombPlantedAppState extends BaseAppState {
 
     @Override
     protected void onDisable() {
-
     }
 
-
     public void aDefuse() {
-
     }
 
     public void defuse() {
-        audioManager.playADefuse(rootNode);
+        audioManager.playDDefuse(rootNode);
         reset();
         callbackTimer = 5;
         canCallbackTriggs = true;
@@ -136,6 +146,7 @@ public class BombPlantedAppState extends BaseAppState {
             callbackTimer -= tpf;
             if (callbackTimer <= 0) {
                 log.info("Triggering callback");
+                explosioinState.reset();
                 canCallbackTriggs = false;
                 GlobalEventManager.broadcastEvent(new BombLoopFinished());
             }
@@ -145,12 +156,13 @@ public class BombPlantedAppState extends BaseAppState {
 
         timeLeft -= tpf;
         if (timeLeft <= 0) {
-            audioManager.playExplode(bombNode);
+            bombControl.updateCameraDistance(15);
+            CAN_CONTROL.set(false);
+            explosioinState.setEnabled(true);
             reset();
             callbackTimer = 10;
             canCallbackTriggs = true;
             log.info("Bomb is explosed");
-            //TODO: show explosion
         } else {
             secondsTimer += tpf;
             if (secondsTimer >= 1) {
@@ -172,9 +184,9 @@ public class BombPlantedAppState extends BaseAppState {
     private void enableDiodLight() {
         if (diodLight != null) {
             diodMat.setTexture("DiffuseMap", diodOn);
-            rootNode.addLight(diodLight);
+            diodLight.setEnabled(true);
             diodDisablerExecutor.schedule(() -> application.enqueue(() -> {
-                rootNode.removeLight(diodLight);
+                diodLight.setEnabled(false);
                 diodMat.setTexture("DiffuseMap", diodOff);
             }), 200, TimeUnit.MILLISECONDS);
         }

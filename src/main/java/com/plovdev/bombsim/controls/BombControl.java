@@ -32,6 +32,8 @@ import org.plovdev.eda.reflect.Subscribe;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import static com.plovdev.bombsim.BombSim3D.CAN_CONTROL;
+
 public class BombControl extends AbstractControl {
     private static final Logger log = LoggerFactory.getLogger(BombControl.class);
 
@@ -81,7 +83,7 @@ public class BombControl extends AbstractControl {
         inputManager.addMapping("ZoomOut", new MouseAxisTrigger(MouseInput.AXIS_WHEEL, true));
 
         inputManager.addListener((ActionListener) (s, b, v) -> {
-            if (!isEnabled()) return;
+            if (!isEnabled() || !CAN_CONTROL.get()) return;
             switch (s) {
                 case "Rotate":
                     rotating = b;
@@ -99,7 +101,7 @@ public class BombControl extends AbstractControl {
         }, "Rotate", "Drag");
 
         inputManager.addListener((AnalogListener) (s, b, v) -> {
-            if (!isEnabled()) return;
+            if (!isEnabled() || !CAN_CONTROL.get()) return;
             if (s.equals("ZoomIn")) {
                 updateDistance(distance - zoomSensitivity);
                 updateCamera();
@@ -112,6 +114,11 @@ public class BombControl extends AbstractControl {
 
     private void updateDistance(float newDistance) {
         distance = Math.max(2, Math.min(newDistance, 20));
+    }
+
+    public void updateCameraDistance(float newDistance) {
+        distance = Math.max(2, newDistance);
+        updateCamera();
     }
 
     @Override
@@ -169,6 +176,7 @@ public class BombControl extends AbstractControl {
     }
 
     public void reset() {
+        CAN_CONTROL.set(true);
         distance = 10;
         rotationX = 0;
         rotationY = 0;
@@ -181,7 +189,7 @@ public class BombControl extends AbstractControl {
 
     @Override
     protected void controlUpdate(float v) {
-        if (!isEnabled() || bombModel == null || inputManager == null || cam == null) return;
+        if (!isEnabled() || !CAN_CONTROL.get() || bombModel == null || inputManager == null || cam == null) return;
 
         if (buttonPressed) {
             buttonPressed = false;
