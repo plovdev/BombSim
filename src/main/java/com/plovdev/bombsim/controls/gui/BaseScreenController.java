@@ -26,6 +26,18 @@ public abstract class BaseScreenController implements ScreenController {
     public void bind(@Nonnull Nifty nifty, @Nonnull Screen screen) {
         this.nifty = nifty;
         this.screen = screen;
+        init();
+    }
+
+    protected void init() {
+    }
+
+    @Override
+    public void onStartScreen() {
+    }
+
+    @Override
+    public void onEndScreen() {
     }
 
     public void putScreen(String screenId) {

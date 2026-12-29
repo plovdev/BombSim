@@ -7,6 +7,8 @@ import com.plovdev.bombsim.utils.PreferencesStorage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.logging.LogManager;
+
 public class Main {
     private static final Logger log = LoggerFactory.getLogger(Main.class);
 
@@ -16,7 +18,7 @@ public class Main {
         GlobalEventManager.registerListener(screenHandler);
         screenHandler.handleSplashScreen();
 
-        //LogManager.getLogManager().reset();
+        LogManager.getLogManager().reset();
         log.info("Starting BombSim");
 
         startEngine();

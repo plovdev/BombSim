@@ -5,8 +5,4 @@ public class MainScreenControl extends BaseScreenController {
     public void onStartScreen() {
         putScreen(screen.getScreenId());
     }
-
-    @Override
-    public void onEndScreen() {
-    }
 }

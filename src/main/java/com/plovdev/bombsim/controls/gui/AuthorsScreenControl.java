@@ -11,14 +11,17 @@ import de.lessvoid.nifty.elements.Element;
 import java.util.Objects;
 
 public class AuthorsScreenControl extends BaseScreenController {
+    private Element container;
+
     public void back() {
         nifty.gotoScreen("menu");
     }
 
     @Override
-    public void onStartScreen() {
-        Element container = screen.findElementById("profileContainer");
+    public void init() {
+        container = screen.findElementById("profileContainer");
         if (container == null) return;
+        container.setVisible(false);
         container.getChildren().forEach(Element::markForRemoval);
 
         for (Author author : AuthorsLoader.loadAllAuthors()) {
@@ -77,6 +80,16 @@ public class AuthorsScreenControl extends BaseScreenController {
     }
 
     @Override
+    public void onStartScreen() {
+        if (container != null) {
+            container.setVisible(true);
+        }
+    }
+
+    @Override
     public void onEndScreen() {
+        if (container != null) {
+            container.setVisible(false);
+        }
     }
 }
