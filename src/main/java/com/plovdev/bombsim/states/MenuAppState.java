@@ -2,7 +2,6 @@ package com.plovdev.bombsim.states;
 
 import com.jme3.app.Application;
 import com.jme3.app.state.BaseAppState;
-import com.jme3.math.Quaternion;
 import com.jme3.math.Vector3f;
 import com.jme3.renderer.Camera;
 import com.jme3.scene.Node;
@@ -30,23 +29,24 @@ public class MenuAppState extends BaseAppState {
     protected void initialize(@NonNull Application app) {
         this.application = app;
         this.camera = app.getCamera();
+        angle = 0;
         updateCameraPosition(0);
     }
 
     @Override
-    protected void cleanup(Application application) {
+    protected void cleanup(@NonNull Application application) {
+        angle = 0;
+        application.enqueue(() -> updateCameraPosition(0));
     }
 
     @Override
     protected void onEnable() {
-        application.enqueue(() -> {
-            nifty.gotoScreen("menu");
-            application.enqueue(() -> bombNode.setLocalRotation(new Quaternion().fromAngles(0, 0, 0)));
-        });
+        application.enqueue(() -> nifty.gotoScreen("menu"));
     }
 
     @Override
     protected void onDisable() {
+        angle = 0;
         application.enqueue(() -> updateCameraPosition(0));
     }
 

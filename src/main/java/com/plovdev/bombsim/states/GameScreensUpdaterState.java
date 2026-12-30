@@ -72,7 +72,11 @@ public class GameScreensUpdaterState extends BaseAppState {
     @Subscribe(channel = GlobalEventManager.BOMB_LOOP_FINISHED)
     private void onBombLoopFinished(BombLoopFinished event) {
         isBombLoopFinished.set(true);
-        btm();
+
+        fadeFilter.setDuration(FADE_OUT_DURATION);
+        fadeFilter.fadeOut();
+        nifty.gotoScreen("empty");
+        fadeStep = FadeUpdateStep.UPDATE_STATES_TO_MENU;
     }
 
     @Subscribe(channel = GlobalEventManager.GAME_STATE_EVENT)
@@ -135,19 +139,21 @@ public class GameScreensUpdaterState extends BaseAppState {
     public void update(float tpf) {
         if (!isEnabled() || fadeStep == FadeUpdateStep.NONE) return;
 
-        if (fadeStep == FadeUpdateStep.UPDATE_STATES_TO_GAME) {
-            timer += tpf;
-            if (timer >= fadeFilter.getDuration()) {
-                timer = 0;
-                fadeFilter.setDuration(FADE_IN_DURATION);
-                fadeFilter.fadeIn();
+        timer += tpf;
+        if (timer >= fadeFilter.getDuration()) {
+            timer = 0;
+            fadeFilter.setDuration(FADE_IN_DURATION);
+            fadeFilter.fadeIn();
+            if (fadeStep == FadeUpdateStep.UPDATE_STATES_TO_GAME) {
                 enterToGame();
-                fadeStep = FadeUpdateStep.NONE;
+            } else {
+                btm();
             }
+            fadeStep = FadeUpdateStep.NONE;
         }
     }
 
     private enum FadeUpdateStep {
-        NONE, UPDATE_STATES_TO_GAME
+        NONE, UPDATE_STATES_TO_GAME, UPDATE_STATES_TO_MENU
     }
 }

@@ -8,8 +8,8 @@
     <artifactId>bombsim</artifactId>
     <version>3.0-beta</version>
 
-    <name>BombSim 3.0</name>
-    <description>BombSim - is a most cool PlovDev's game project. This is the simulator of CS:GO bomb!</description>
+    <name>BombSim 3</name>
+    <description>BombSim - is the coolest PlovDev's game project. This is the simulator of CS:GO bomb!</description>
     <url>https://github.com/plovdev/BombSim</url>
 
     <licenses>

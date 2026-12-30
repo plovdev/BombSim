@@ -128,10 +128,8 @@ public class BombPlantedAppState extends BaseAppState {
 
     public void defuse() {
         audioManager.playDDefuse(rootNode);
-        reset();
-        callbackTimer = 5;
-        canCallbackTriggs = true;
-        CAN_CONTROL.set(false);
+        bombControl.updateAndLockText("DSBL");
+        finalizeRound(5, -1);
         log.info("Bomb has been defused.");
     }
 
@@ -157,12 +155,8 @@ public class BombPlantedAppState extends BaseAppState {
 
         timeLeft -= tpf;
         if (timeLeft <= 0) {
-            bombControl.resetCameraDistanceAndRotation(17);
-            CAN_CONTROL.set(false);
+            finalizeRound(20, 17);
             explosioinState.setEnabled(true);
-            reset();
-            callbackTimer = 20;
-            canCallbackTriggs = true;
             log.info("Bomb is explosed");
         } else {
             secondsTimer += tpf;
@@ -206,5 +200,13 @@ public class BombPlantedAppState extends BaseAppState {
         canCallbackTriggs = false;
         bombTimerControl.reset();
         bombTimerControl.setEnabled(false);
+    }
+
+    private void finalizeRound(float cbk, float newDistance) {
+        reset();
+        callbackTimer = cbk;
+        canCallbackTriggs = true;
+        bombControl.resetCameraDistanceAndRotation(newDistance);
+        CAN_CONTROL.set(false);
     }
 }

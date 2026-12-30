@@ -97,6 +97,7 @@ public class BombControl extends AbstractControl {
                     }
                     break;
                 case "Drag":
+                    // TODO: make draggable in future 3.x releases, or 4.x
                     dragging = b;
                     break;
             }
@@ -119,10 +120,13 @@ public class BombControl extends AbstractControl {
     }
 
     public void resetCameraDistanceAndRotation(float newDistance) {
-        distance = Math.max(2, newDistance);
+        if (newDistance > 2) {
+            distance = newDistance;
+        }
         rotationX = 0;
         rotationY = 0;
 
+        rotating = false;
         bombRotation.set(new Quaternion().fromAngles(0, 0, 0));
         bombModel.setLocalRotation(bombRotation);
         updateCamera();
@@ -182,6 +186,12 @@ public class BombControl extends AbstractControl {
         }
     }
 
+    public void updateAndLockText(String txt) {
+        textControl.clear();
+        textControl.addText(txt);
+        textControl.setLocked(true);
+    }
+
     public void reset() {
         CAN_CONTROL.set(true);
         distance = 10;
@@ -192,6 +202,7 @@ public class BombControl extends AbstractControl {
         textControl.clear();
         textControl.setVisibleChars(9);
 
+        rotating = false;
         bombRotation.set(new Quaternion().fromAngles(0, 0, 0));
         bombModel.setLocalRotation(bombRotation);
 
