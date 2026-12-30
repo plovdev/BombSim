@@ -78,8 +78,6 @@ public class Firework {
         current.addLocal(tpf * direction, tpf * speed, 0);
         if (current.y - startPosition.y >= MAX_Y) {
             isReadyToExplode = true;
-            trailAudio.stop();
-            parentNode.detachChild(trailAudio);
         }
         trail.setLocalTranslation(current);
     }
@@ -101,6 +99,8 @@ public class Firework {
         parentNode.detachChild(trail);
         isReadyToExplode = false;
         isActive = false;
+        trailAudio.stop();
+        parentNode.detachChild(trailAudio);
     }
 
     private static @NonNull Vector3f generateRandomStartPosition() {

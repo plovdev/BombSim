@@ -52,7 +52,7 @@ public class BombPlantedAppState extends BaseAppState {
     private SimpleApplication application;
     private AudioManager audioManager;
 
-    private ExplosioinAppState explosionState;
+    private ExplosionAppState explosionState;
     private BombControl bombControl;
 
     private float timeLeft = TOTAL_TIME;
@@ -80,7 +80,7 @@ public class BombPlantedAppState extends BaseAppState {
         AssetManager assetManager = application.getAssetManager();
         AppStateManager stateManager = app.getStateManager();
         this.audioManager = stateManager.getState(AudioManager.class);
-        this.explosionState = stateManager.getState(ExplosioinAppState.class);
+        this.explosionState = stateManager.getState(ExplosionAppState.class);
         this.bombControl = bombNode.getControl(BombControl.class);
         this.rootNode = application.getRootNode();
 

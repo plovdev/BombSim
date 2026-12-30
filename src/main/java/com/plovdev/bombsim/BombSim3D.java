@@ -40,7 +40,7 @@ public class BombSim3D extends SimpleApplication {
     private GameAppState gameAppState;
     private BombPlantedAppState plantedAppState;
     private BombWiresControlState wiresControlState;
-    private ExplosioinAppState explosioinState;
+    private ExplosionAppState explosioinState;
 
     public BombSim3D(AppSettings settings) {
         setSettings(settings);
@@ -67,7 +67,7 @@ public class BombSim3D extends SimpleApplication {
         gameAppState = new GameAppState(bombModel, nifty);
         plantedAppState = new BombPlantedAppState(bombModel);
         wiresControlState = new BombWiresControlState(bombModel);
-        explosioinState = new ExplosioinAppState();
+        explosioinState = new ExplosionAppState();
 
         stateManager.attach(menuAppState);
         stateManager.attach(gameAppState);

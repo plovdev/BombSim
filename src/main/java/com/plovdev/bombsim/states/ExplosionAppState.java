@@ -25,7 +25,7 @@ import java.util.ArrayDeque;
 import java.util.Iterator;
 import java.util.Queue;
 
-public class ExplosioinAppState extends BaseAppState {
+public class ExplosionAppState extends BaseAppState {
     private static final int MAXIMUM_FIREWORKS = 5;
     private static final ColorRGBA[] PALLETE = {ColorRGBA.Red, ColorRGBA.Green, ColorRGBA.Blue, ColorRGBA.Yellow, ColorRGBA.Cyan, ColorRGBA.Magenta, ColorRGBA.Orange};
 
@@ -37,7 +37,7 @@ public class ExplosioinAppState extends BaseAppState {
     private Node rootNode;
     private Material sparkMat;
 
-    public ExplosioinAppState() {
+    public ExplosionAppState() {
         activeFireworks = new ArrayDeque<>();
         reset();
     }
