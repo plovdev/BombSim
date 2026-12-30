@@ -21,7 +21,6 @@ public class AuthorsScreenControl extends BaseScreenController {
     public void init() {
         container = screen.findElementById("profileContainer");
         if (container == null) return;
-        container.setVisible(false);
         container.getChildren().forEach(Element::markForRemoval);
 
         for (Author author : AuthorsLoader.loadAllAuthors()) {
@@ -76,20 +75,6 @@ public class AuthorsScreenControl extends BaseScreenController {
         ScrollPanel scrollPanel = screen.findNiftyControl("profileScrollPanel", ScrollPanel.class);
         if (scrollPanel != null) {
             Objects.requireNonNull(scrollPanel.getElement()).layoutElements();
-        }
-    }
-
-    @Override
-    public void onStartScreen() {
-        if (container != null) {
-            container.setVisible(true);
-        }
-    }
-
-    @Override
-    public void onEndScreen() {
-        if (container != null) {
-            container.setVisible(false);
         }
     }
 }

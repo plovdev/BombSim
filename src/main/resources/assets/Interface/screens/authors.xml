@@ -41,6 +41,7 @@
                         <text font="aurulent-sans-16.fnt" color="#4d4c4b" text="Developed on JMonkeyEngine V3.9.0 3D Engine" align="center" valign="center" width="100%" height="100%"/>
                     </panel>
                 </panel>
+
                 <panel id="links-block-out" width="100%" height="40px" childLayout="center" backgroundColor="#222f">
                     <panel id="links-block-in" width="30%" height="40px" childLayout="horizontal">
                         <image filename="assets/Interface/Icons/Authors/github.png" valign="center" width="30px"
@@ -65,6 +66,10 @@
             </panel>
 
             <control name="footer"/>
+            <effect>
+                <onStartScreen name="move" mode="in" direction="bottom" length="300" startDelay="0" inherit="true"/>
+                <onEndScreen name="move" mode="out" direction="bottom" length="300" startDelay="0" inherit="true"/>
+            </effect>
         </layer>
     </screen>
 </nifty>

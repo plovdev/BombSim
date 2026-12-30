@@ -34,18 +34,36 @@
                 <panel id="content_area" childLayout="center" width="70%" height="100%" valign="top" paddingLeft="50px">
                     <panel id="tab_main" childLayout="vertical" width="100%" height="100%" visible="false">
                         <text text="Main Settings" font="aurulent-sans-16.fnt" color="#ffff" align="left"/>
+                        <text text="Coming soon" font="aurulent-sans-16.fnt" color="#999" align="left" marginTop="20px"/>
                     </panel>
 
                     <panel id="tab_graphics" childLayout="vertical" width="100%" height="100%" visible="false">
                         <text text="Graphics Settings" font="aurulent-sans-16.fnt" color="#ffff" align="left"/>
+                        <text text="Coming soon" font="aurulent-sans-16.fnt" color="#999" align="left" marginTop="20px"/>
                     </panel>
 
                     <panel id="tab_audio" childLayout="vertical" width="100%" height="100%" visible="false">
                         <text text="Audio Settings" font="aurulent-sans-16.fnt" color="#ffff" align="left"/>
+                        <text text="Coming soon" font="aurulent-sans-16.fnt" color="#999" align="left" marginTop="20px"/>
                     </panel>
 
-                    <panel id="tab_legal" childLayout="vertical" width="100%" height="100%" visible="false">
-                        <text text="Legal information" font="aurulent-sans-16.fnt" color="#ffff" align="left"/>
+                    <panel id="tab_legal" childLayout="vertical" width="100%" height="100%" visible="false" paddingRight="20px">
+                        <text text="Legal Information" font="aurulent-sans-16.fnt" color="#ffff" align="left" marginBottom="15px"/>
+
+                        <text text="BombSim 3" font="aurulent-sans-16.fnt" color="#ccc" align="left" marginBottom="4px"/>
+                        <text text="Copyright (C) 2027 PlovDev" font="aurulent-sans-16.fnt" color="#999" align="left" marginBottom="15px"/>
+
+                        <text text="License: GNU General Public License v2.0 (GPL-2.0)" font="aurulent-sans-16.fnt" color="#ffff" align="left" marginBottom="8px"/>
+                        <text text="This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, version 2 of the License."
+                              font="aurulent-sans-16.fnt" color="#bbb" align="left" textHAlign="left" wrap="true" width="100%" marginBottom="15px"/>
+
+                        <text text="Disclaimer of Warranty" font="aurulent-sans-16.fnt" color="#ffff" align="left" marginBottom="8px"/>
+                        <text text="This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details."
+                              font="aurulent-sans-16.fnt" color="#bbb" align="left" textHAlign="left" wrap="true" width="100%" marginBottom="15px"/>
+
+                        <text text="Third-Party Libraries" font="aurulent-sans-16.fnt" color="#ffff" align="left" marginBottom="8px"/>
+                        <text text="Powered by jMonkeyEngine 3 (BSD 3-Clause License) and Nifty GUI."
+                              font="aurulent-sans-16.fnt" color="#999" align="left" textHAlign="left" wrap="true" width="100%"/>
                     </panel>
                 </panel>
             </panel>
