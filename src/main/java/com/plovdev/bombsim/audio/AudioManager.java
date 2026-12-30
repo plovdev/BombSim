@@ -1,6 +1,7 @@
 package com.plovdev.bombsim.audio;
 
 import com.jme3.app.Application;
+import com.jme3.app.SimpleApplication;
 import com.jme3.app.state.BaseAppState;
 import com.jme3.asset.AssetManager;
 import com.jme3.audio.AudioData;
@@ -12,8 +13,10 @@ import org.jspecify.annotations.NonNull;
 
 import static com.plovdev.bombsim.audio.AudioPlayerUtils.play;
 
-public class AudioManager extends BaseAppState {
+public class AudioManager extends BaseAppState { // Single usage!
     private AssetManager assetManager;
+    private Node rootNode;
+    private AudioNode backgroundSound;
 
     public void playPlant(Node root) {
         if (assetManager == null) throw new IllegalStateException("AssetManager is null");
@@ -55,10 +58,23 @@ public class AudioManager extends BaseAppState {
     @Override
     protected void initialize(@NonNull Application application) {
         this.assetManager = application.getAssetManager();
+        SimpleApplication sa = (SimpleApplication) application;
+        rootNode = sa.getRootNode();
+        backgroundSound = AudioPlayerUtils.play(assetManager, rootNode, null, null, "assets/Sounds/bomb-playback.wav", AudioData.DataType.Stream, true, 0.2f);
     }
 
     @Override
     protected void cleanup(Application application) {
+        backgroundSound.stop();
+        rootNode.detachChild(backgroundSound);
+    }
+
+    public AudioNode getBackgroundSound() {
+        return backgroundSound;
+    }
+
+    public Node getRootNode() {
+        return rootNode;
     }
 
     @Override

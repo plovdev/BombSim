@@ -157,11 +157,11 @@ public class BombPlantedAppState extends BaseAppState {
 
         timeLeft -= tpf;
         if (timeLeft <= 0) {
-            bombControl.resetCameraDistanceAndRotation(15);
+            bombControl.resetCameraDistanceAndRotation(17);
             CAN_CONTROL.set(false);
             explosioinState.setEnabled(true);
             reset();
-            callbackTimer = 10;
+            callbackTimer = 20;
             canCallbackTriggs = true;
             log.info("Bomb is explosed");
         } else {

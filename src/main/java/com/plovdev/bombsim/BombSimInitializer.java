@@ -2,7 +2,6 @@ package com.plovdev.bombsim;
 
 import com.jme3.app.SimpleApplication;
 import com.jme3.asset.AssetManager;
-import com.jme3.audio.AudioData;
 import com.jme3.effect.ParticleEmitter;
 import com.jme3.effect.ParticleMesh;
 import com.jme3.effect.shapes.EmitterBoxShape;
@@ -14,7 +13,6 @@ import com.jme3.math.Vector3f;
 import com.jme3.post.FilterPostProcessor;
 import com.jme3.scene.Node;
 import com.jme3.util.SkyFactory;
-import com.plovdev.bombsim.audio.AudioPlayerUtils;
 import com.plovdev.bombsim.controls.gui.MainScreenControl;
 import com.plovdev.bombsim.controls.gui.MenuScreenControl;
 import com.plovdev.bombsim.controls.gui.SettingsScreenControl;
@@ -55,8 +53,6 @@ public class BombSimInitializer {
         nifty.addXml("assets/Interface/screens/empty.xml");
         nifty.addXml("assets/Interface/screens/menu.xml");
         nifty.addXml("assets/Interface/screens/main.xml");
-
-        AudioPlayerUtils.play(assetManager, root, null, null, "assets/Sounds/bomb-playback.wav", AudioData.DataType.Stream, true, 0.2f);
     }
 
     private static void addLight(@NonNull Node root) {
