@@ -9,7 +9,7 @@ jpackage --type exe ^
   --copyright "(c) 2027 PlovDev. All rights reserved." ^
   --description "BombSim - is the coolest PlovDev's game project. This is the simulator of CS:GO bomb!" ^
   --dest dists ^
-  --icon sources/BombSim.ico ^
+  --icon sources/bombsim-icon.ico ^
   --java-options "-Xmx4G" ^
   --java-options "-Dfile.encoding=UTF-8" ^
   --java-options "--enable-native-access=ALL-UNNAMED" ^
