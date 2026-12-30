@@ -53,7 +53,7 @@ public class ExplosionAppState extends BaseAppState {
         sparkMat.setTexture("Texture", assetManager.loadTexture("assets/Effects/spark.jpg"));
         sparkMat.getAdditionalRenderState().setBlendMode(RenderState.BlendMode.Additive);
 
-        newYearBackground = AudioPlayerUtils.loadSound(assetManager, null, null, "assets/Sounds/Happy New Year.wav", AudioData.DataType.Buffer, false, 0.4f);
+        newYearBackground = AudioPlayerUtils.loadSound(assetManager, null, null, "Happy New Year", AudioData.DataType.Buffer, false, 0.4f);
         rootNode.attachChild(newYearBackground);
     }
 

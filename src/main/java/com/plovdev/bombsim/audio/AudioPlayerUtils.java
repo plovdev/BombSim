@@ -22,7 +22,7 @@ public final class AudioPlayerUtils {
     }
 
     public static @NonNull AudioNode loadSound(AssetManager assetManager, Vector3f pos, Vector3f dir, String path, AudioData.DataType type, boolean loop, float vol) {
-        AudioNode audioNode = new AudioNode(assetManager, path, type);
+        AudioNode audioNode = new AudioNode(assetManager, "assets/Sounds/" + path + ".ogg", type);
         audioNode.setLooping(loop);
         audioNode.setVolume(vol);
         if (pos == null) {

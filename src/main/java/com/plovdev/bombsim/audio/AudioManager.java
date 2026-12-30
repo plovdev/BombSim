@@ -40,7 +40,7 @@ public class AudioManager extends BaseAppState { // Single usage!
 
     public AudioNode playBombWrong(@NonNull Node bomb) {
         checkAssetManager();
-        return play(assetManager, bomb, Vector3f.ZERO, null, "assets/Sounds/bomb-tick.wav", AudioData.DataType.Buffer, false, 1);
+        return play(assetManager, bomb, Vector3f.ZERO, null, "bomb-tick", AudioData.DataType.Buffer, false, 1);
     }
 
     public void playTick(@NonNull Node bomb) {
@@ -59,12 +59,12 @@ public class AudioManager extends BaseAppState { // Single usage!
 
     public AudioNode createTrailAudio(@NonNull ParticleEmitter trail) {
         checkAssetManager();
-        return play(assetManager, trail.getParent(), trail.getLocalTranslation(), null, "assets/Sounds/firework-start.wav", AudioData.DataType.Buffer, false, 0.67f);
+        return play(assetManager, trail.getParent(), trail.getLocalTranslation(), null, "firework-start", AudioData.DataType.Buffer, false, 0.67f);
     }
 
     public AudioNode createFireworkExplosion(@NonNull ParticleEmitter expl) {
         checkAssetManager();
-        return play(assetManager, expl.getParent(), expl.getLocalTranslation(), null, "assets/Sounds/firework-explosion.wav", AudioData.DataType.Buffer, false, 1);
+        return play(assetManager, expl.getParent(), expl.getLocalTranslation(), null, "firework-explosion", AudioData.DataType.Buffer, false, 1);
     }
 
     @Override
@@ -72,15 +72,15 @@ public class AudioManager extends BaseAppState { // Single usage!
         this.assetManager = application.getAssetManager();
         SimpleApplication sa = (SimpleApplication) application;
         rootNode = sa.getRootNode();
-        backgroundSound = play(assetManager, rootNode, null, null, "assets/Sounds/bomb-playback.wav", AudioData.DataType.Stream, true, 0.2f);
+        backgroundSound = play(assetManager, rootNode, null, null, "bomb-playback", AudioData.DataType.Stream, true, 0.2f);
 
-        planted = loadSound(assetManager, null, null, "assets/Sounds/planted.wav", AudioData.DataType.Buffer, false, 1);
+        planted = loadSound(assetManager, null, null, "planted", AudioData.DataType.Buffer, false, 1);
         rootNode.attachChild(planted);
-        dDefused = loadSound(assetManager, null, null, "assets/Sounds/d-defused.wav", AudioData.DataType.Buffer, false, 1);
+        dDefused = loadSound(assetManager, null, null, "d-defused", AudioData.DataType.Buffer, false, 1);
         rootNode.attachChild(dDefused);
-        bombTick = loadSound(assetManager, rootNode.getLocalTranslation(), null, "assets/Sounds/bomb-tick.wav", AudioData.DataType.Buffer, false, 1);
+        bombTick = loadSound(assetManager, rootNode.getLocalTranslation(), null, "bomb-tick", AudioData.DataType.Buffer, false, 1);
         rootNode.attachChild(bombTick);
-        buttonClick = loadSound(assetManager, rootNode.getLocalTranslation(), null, "assets/Sounds/button-pressed.wav", AudioData.DataType.Buffer, false, 1);
+        buttonClick = loadSound(assetManager, rootNode.getLocalTranslation(), null, "button-pressed", AudioData.DataType.Buffer, false, 1);
         rootNode.attachChild(buttonClick);
     }
 
