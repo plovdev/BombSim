@@ -21,4 +21,5 @@ jpackage --type exe ^
   --win-shortcut ^
   --win-menu-group "PlovDev" ^
   --win-menu ^
+  --win-dir-chooser ^
   --verbose
