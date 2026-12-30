@@ -7,7 +7,7 @@
   --app-version "3.0.0" \
   --vendor "PlovDev" \
   --copyright "(c) 2027 PlovDev. All rights reserved." \
-  --description "BombSim - is a most cool PlovDev's game project. This is the simulator of CS:GO bomb!" \
+  --description "BombSim - is the coolest PlovDev's game project. This is the simulator of CS:GO bomb!" \
   --dest dists \
   --icon sources/BombSim.icns \
   --java-options "-Xmx4G" \

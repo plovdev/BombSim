@@ -1,0 +1,23 @@
+jpackage --type exe ^
+  --input input ^
+  --resource-dir resources ^
+  --main-jar "BombSim 3.jar" ^
+  --main-class com.plovdev.bombsim.Main ^
+  --name "BombSim 3" ^
+  --app-version "3.0.0" ^
+  --vendor "PlovDev" ^
+  --copyright "(c) 2027 PlovDev. All rights reserved." ^
+  --description "BombSim - is the coolest PlovDev's game project. This is the simulator of CS:GO bomb!" ^
+  --dest dists ^
+  --icon sources/BombSim.ico ^
+  --java-options "-Xmx4G" ^
+  --java-options "-Dfile.encoding=UTF-8" ^
+  --java-options "--enable-native-access=ALL-UNNAMED" ^
+  --java-options "--sun-misc-unsafe-memory-access=allow" ^
+  --runtime-image sources/bombsim-runtime ^
+  --license-file LICENSE ^
+  --about-url "https://github.com/plovdev/BombSim" ^
+  --win-shortcut ^
+  --win-menu-group "PlovDev" ^
+  --win-menu ^
+  --verbose
