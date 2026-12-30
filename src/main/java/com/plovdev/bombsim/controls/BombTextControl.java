@@ -97,7 +97,6 @@ public class BombTextControl extends AbstractControl {
     }
 
     public void clear() {
-        if (isLocked) return;
         characters.setLength(0);
         start = 0;
         end = 0;

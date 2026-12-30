@@ -21,6 +21,7 @@ public class Firework {
     private final ParticleEmitter trail;
     private final Node parentNode;
 
+    private final float direction = FastMath.nextRandomFloat(-1f, 1f);
     private final Vector3f startPosition;
     private final float speed;
     private boolean isActive = true;
@@ -74,7 +75,7 @@ public class Firework {
 
     public void moveUp(float tpf) {
         Vector3f current = trail.getLocalTranslation();
-        current.addLocal(0, tpf * speed, 0);
+        current.addLocal(tpf * direction, tpf * speed, 0);
         if (current.y - startPosition.y >= MAX_Y) {
             isReadyToExplode = true;
             trailAudio.stop();

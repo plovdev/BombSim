@@ -50,10 +50,8 @@ public class BombControl extends AbstractControl {
     private String bombText;
     private Quaternion bombRotation;
 
-    private final AssetManager assetManager;
     private final InputManager inputManager;
     private final AudioManager audioManager;
-    private final AppStateManager stateManager;
 
     private final BombTextControl textControl;
     private final Camera cam;
@@ -74,9 +72,9 @@ public class BombControl extends AbstractControl {
 
     public BombControl(@NonNull Application application) {
         this.application = application;
-        this.assetManager = application.getAssetManager();
+        AssetManager assetManager = application.getAssetManager();
         this.inputManager = application.getInputManager();
-        this.stateManager = application.getStateManager();
+        AppStateManager stateManager = application.getStateManager();
         this.cam = application.getCamera();
 
         this.textControl = new BombTextControl(assetManager);
@@ -192,6 +190,10 @@ public class BombControl extends AbstractControl {
                 bombModel.setLocalRotation(Quaternion.IDENTITY);
             }
         }
+    }
+
+    public void setVisibleChars(int chars) {
+        textControl.setVisibleChars(chars);
     }
 
     public void updateAndLockText(String txt) {

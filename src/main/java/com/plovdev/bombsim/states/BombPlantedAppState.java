@@ -41,7 +41,6 @@ public class BombPlantedAppState extends BaseAppState {
     }
 
     private final Node bombNode;
-    private final Geometry diod;
     private final PointLight diodLight;
     private final BombTimerControl bombTimerControl;
 
@@ -51,11 +50,9 @@ public class BombPlantedAppState extends BaseAppState {
 
     private Node rootNode;
     private SimpleApplication application;
-    private AssetManager assetManager;
     private AudioManager audioManager;
-    private AppStateManager stateManager;
 
-    private ExplosioinAppState explosioinState;
+    private ExplosioinAppState explosionState;
     private BombControl bombControl;
 
     private float timeLeft = TOTAL_TIME;
@@ -70,7 +67,7 @@ public class BombPlantedAppState extends BaseAppState {
 
     public BombPlantedAppState(@NonNull Node bombNode) {
         this.bombNode = bombNode;
-        this.diod = (Geometry) bombNode.getChild("Diod_0");
+        Geometry diod = (Geometry) bombNode.getChild("Diod_0");
         this.diodLight = new PointLight(diod.getLocalTranslation(), ColorRGBA.Red.mult(100), 1.5f);
         diodLight.setEnabled(false);
         this.diodMat = diod.getMaterial();
@@ -80,10 +77,10 @@ public class BombPlantedAppState extends BaseAppState {
     @Override
     protected void initialize(@NonNull Application app) {
         this.application = (SimpleApplication) app;
-        this.assetManager = application.getAssetManager();
-        this.stateManager = app.getStateManager();
+        AssetManager assetManager = application.getAssetManager();
+        AppStateManager stateManager = app.getStateManager();
         this.audioManager = stateManager.getState(AudioManager.class);
-        this.explosioinState = stateManager.getState(ExplosioinAppState.class);
+        this.explosionState = stateManager.getState(ExplosioinAppState.class);
         this.bombControl = bombNode.getControl(BombControl.class);
         this.rootNode = application.getRootNode();
 
@@ -136,7 +133,7 @@ public class BombPlantedAppState extends BaseAppState {
             callbackTimer -= tpf;
             if (callbackTimer <= 0) {
                 log.info("Triggering callback");
-                explosioinState.reset();
+                explosionState.reset();
                 canCallbackTriggs = false;
                 GlobalEventManager.broadcastEvent(new BombLoopFinished());
             }
@@ -147,7 +144,9 @@ public class BombPlantedAppState extends BaseAppState {
         timeLeft -= tpf;
         if (timeLeft <= 0) {
             finalizeRound(20, 17);
-            explosioinState.setEnabled(true);
+            explosionState.setEnabled(true);
+            bombControl.setVisibleChars(9);
+            bombControl.updateAndLockText("NEW_YEAR");
             log.info("Bomb is explosed");
         } else {
             secondsTimer += tpf;

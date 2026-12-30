@@ -42,7 +42,7 @@ public class GameAppState extends BaseAppState {
 
     public void reset() {
         if (bombControl != null && application != null) {
-            application.enqueue(bombControl::reset);
+            bombControl.reset();
         }
     }
 

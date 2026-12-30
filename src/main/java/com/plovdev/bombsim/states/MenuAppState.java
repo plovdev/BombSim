@@ -13,21 +13,17 @@ public class MenuAppState extends BaseAppState {
     private static final float ORBIT_SPEED = 0.1F;
     private static final float HEIGHT_OFFSET = 0.5f;
 
-    private Application application;
     private Camera camera;
     private float angle = 0;
 
-    private final Node bombNode;
     private final Nifty nifty;
 
     public MenuAppState(Node bombNode, Nifty nifty) {
-        this.bombNode = bombNode;
         this.nifty = nifty;
     }
 
     @Override
     protected void initialize(@NonNull Application app) {
-        this.application = app;
         this.camera = app.getCamera();
         resetCamera();
     }

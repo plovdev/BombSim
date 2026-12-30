@@ -29,11 +29,9 @@ public class GameScreensUpdaterState extends BaseAppState {
     private final AtomicBoolean isBombLoopFinished = new AtomicBoolean(true); // С начала будет новая игра же
 
     private InputManager inputManager;
-    private AppStateManager stateManager;
     private MenuAppState menuAppState;
     private GameAppState gameAppState;
     private BombPlantedAppState plantedAppState;
-    private Screen menuScreen;
     private Button newGameButton;
 
     private FadeUpdateStep fadeStep = FadeUpdateStep.NONE;
@@ -59,12 +57,12 @@ public class GameScreensUpdaterState extends BaseAppState {
     protected void initialize(@NonNull Application application) {
         this.application = application;
         this.inputManager = application.getInputManager();
-        this.stateManager = application.getStateManager();
+        AppStateManager stateManager = application.getStateManager();
 
         this.menuAppState = stateManager.getState(MenuAppState.class);
         this.gameAppState = stateManager.getState(GameAppState.class);
         this.plantedAppState = stateManager.getState(BombPlantedAppState.class);
-        this.menuScreen = nifty.getScreen("menu");
+        Screen menuScreen = nifty.getScreen("menu");
         this.newGameButton = Objects.requireNonNull(menuScreen).findNiftyControl("newGameButton", Button.class);
 
         inputManager.addMapping(BTM_KEY, new KeyTrigger(KeyInput.KEY_ESCAPE));
