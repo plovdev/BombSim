@@ -17,7 +17,10 @@ public final class Globals {
     private static final Logger log = LoggerFactory.getLogger(Globals.class);
 
     static {
-        Runtime.getRuntime().addShutdownHook(new Thread(VIRTUAL_EXECUTOR::close));
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            VIRTUAL_EXECUTOR.close();
+            SCHEDULED_EXECUTOR_SERVICE.close();
+        }));
         Runtime.getRuntime().addShutdownHook(new Thread(() -> SHUTDOWN_HOOKS.forEach(Runnable::run)));
     }
 

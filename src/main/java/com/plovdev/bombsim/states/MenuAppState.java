@@ -29,25 +29,27 @@ public class MenuAppState extends BaseAppState {
     protected void initialize(@NonNull Application app) {
         this.application = app;
         this.camera = app.getCamera();
-        angle = 0;
-        updateCameraPosition(0);
+        resetCamera();
     }
 
     @Override
     protected void cleanup(@NonNull Application application) {
-        angle = 0;
-        application.enqueue(() -> updateCameraPosition(0));
+        resetCamera();
     }
 
     @Override
     protected void onEnable() {
-        application.enqueue(() -> nifty.gotoScreen("menu"));
+        nifty.gotoScreen("menu");
     }
 
     @Override
     protected void onDisable() {
+        resetCamera();
+    }
+
+    private void resetCamera() {
         angle = 0;
-        application.enqueue(() -> updateCameraPosition(0));
+        updateCameraPosition(0);
     }
 
     @Override

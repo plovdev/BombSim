@@ -26,7 +26,6 @@ public class Main {
 
     private static void startEngine() {
         AppSettings settings = PreferencesStorage.getSettings();
-        settings.setRenderer(AppSettings.LWJGL_OPENGL41);
         BombSim3D bombSim3D = new BombSim3D(settings);
         bombSim3D.start();
     }

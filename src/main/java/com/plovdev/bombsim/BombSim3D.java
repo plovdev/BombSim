@@ -65,7 +65,7 @@ public class BombSim3D extends SimpleApplication {
 
         menuAppState = new MenuAppState(bombModel, nifty);
         gameAppState = new GameAppState(bombModel, nifty);
-        plantedAppState = new BombPlantedAppState(bombModel, nifty);
+        plantedAppState = new BombPlantedAppState(bombModel);
         wiresControlState = new BombWiresControlState(bombModel);
         explosioinState = new ExplosioinAppState();
 

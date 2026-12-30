@@ -30,12 +30,21 @@ public class BombTimerControl extends AbstractControl {
 
     @Override
     public void setSpatial(Spatial spatial) {
-        bombModel = (Node) spatial;
-        bombModel.attachChild(timerDisplayNode);
-        display = bombModel.getChild("Display");
+        super.setSpatial(spatial);
+        if (spatial == null) {
+            bombModel.detachChild(timerDisplayNode);
+            return;
+        }
+        if (spatial instanceof Node bM) {
+            this.bombModel = bM;
+            bombModel.attachChild(timerDisplayNode);
+            display = bombModel.getChild("Display");
 
-        timerDisplayNode.attachChild(timerText);
-        timerDisplayNode.setLocalTranslation(calculateTextPosition());
+            timerDisplayNode.attachChild(timerText);
+            timerDisplayNode.setLocalTranslation(calculateTextPosition());
+        } else {
+            throw new IllegalArgumentException("Not a node");
+        }
     }
 
     private @NonNull Vector3f calculateTextPosition() {
@@ -47,7 +56,7 @@ public class BombTimerControl extends AbstractControl {
     }
 
     public void updateTimer(int time) {
-        timerText.setText(String.valueOf(time));
+        timerText.setText(String.format("%02d", time));
     }
 
     public void reset() {
@@ -57,11 +66,7 @@ public class BombTimerControl extends AbstractControl {
     @Override
     public void setEnabled(boolean enabled) {
         super.setEnabled(enabled);
-        if (enabled) {
-            timerDisplayNode.attachChild(timerText);
-        } else {
-            timerDisplayNode.detachChild(timerText);
-        }
+        timerDisplayNode.setCullHint(enabled ? Spatial.CullHint.Inherit : Spatial.CullHint.Always);
     }
 
     @Override

@@ -28,13 +28,6 @@ public class GameScreensUpdaterState extends BaseAppState {
 
     private final AtomicBoolean isBombLoopFinished = new AtomicBoolean(true); // С начала будет новая игра же
 
-    private final ActionListener btmListener = (name, isPressed, tpf) -> {
-        if (!isEnabled() || !BombSim3D.CAN_CONTROL.get()) return;
-        if (isPressed) {
-            GlobalEventManager.broadcastEvent(new GameStateChangeEvent(GameStateChangeEvent.GameState.MENU));
-        }
-    };
-
     private InputManager inputManager;
     private AppStateManager stateManager;
     private MenuAppState menuAppState;
@@ -48,6 +41,14 @@ public class GameScreensUpdaterState extends BaseAppState {
 
     private final Nifty nifty;
     private final FadeFilter fadeFilter;
+    private Application application;
+
+    private final ActionListener btmListener = (name, isPressed, tpf) -> {
+        if (!isEnabled() || !BombSim3D.CAN_CONTROL.get() || fadeStep != FadeUpdateStep.NONE) return;
+        if (isPressed) {
+            GlobalEventManager.broadcastEvent(new GameStateChangeEvent(GameStateChangeEvent.GameState.MENU));
+        }
+    };
 
     public GameScreensUpdaterState(Nifty nifty, FadeFilter fadeFilter) {
         this.nifty = nifty;
@@ -56,6 +57,7 @@ public class GameScreensUpdaterState extends BaseAppState {
 
     @Override
     protected void initialize(@NonNull Application application) {
+        this.application = application;
         this.inputManager = application.getInputManager();
         this.stateManager = application.getStateManager();
 
@@ -71,29 +73,37 @@ public class GameScreensUpdaterState extends BaseAppState {
 
     @Subscribe(channel = GlobalEventManager.BOMB_LOOP_FINISHED)
     private void onBombLoopFinished(BombLoopFinished event) {
-        isBombLoopFinished.set(true);
+        if (application == null) return;
+        application.enqueue(() -> {
+            isBombLoopFinished.set(true);
 
-        fadeFilter.setDuration(FADE_OUT_DURATION);
-        fadeFilter.fadeOut();
-        nifty.gotoScreen("empty");
-        fadeStep = FadeUpdateStep.UPDATE_STATES_TO_MENU;
+            fadeFilter.setDuration(FADE_OUT_DURATION);
+            fadeFilter.fadeOut();
+            timer = 0;
+            nifty.gotoScreen("empty");
+            fadeStep = FadeUpdateStep.UPDATE_STATES_TO_MENU;
+        });
     }
 
     @Subscribe(channel = GlobalEventManager.GAME_STATE_EVENT)
     private void onGameStateChanged(@NonNull GameStateChangeEvent event) {
-        if (event.getGameState() == GameStateChangeEvent.GameState.GAME) {
-            if (isBombLoopFinished.get()) {
-                fadeFilter.setDuration(FADE_OUT_DURATION);
-                fadeFilter.fadeOut();
-                nifty.gotoScreen("empty");
-                fadeStep = FadeUpdateStep.UPDATE_STATES_TO_GAME;
-                isBombLoopFinished.set(false); // starts new game loop
-            } else {
-                enterToGame();
+        if (application == null) return;
+        application.enqueue(() -> {
+            if (event.getGameState() == GameStateChangeEvent.GameState.GAME) {
+                if (isBombLoopFinished.get()) {
+                    fadeFilter.setDuration(FADE_OUT_DURATION);
+                    fadeFilter.fadeOut();
+                    timer = 0;
+                    nifty.gotoScreen("empty");
+                    fadeStep = FadeUpdateStep.UPDATE_STATES_TO_GAME;
+                    isBombLoopFinished.set(false); // starts new game loop
+                } else {
+                    enterToGame();
+                }
+            } else if (event.getGameState() == GameStateChangeEvent.GameState.MENU) {
+                btm();
             }
-        } else if (event.getGameState() == GameStateChangeEvent.GameState.MENU) {
-            btm();
-        }
+        });
     }
 
     private void btm() {

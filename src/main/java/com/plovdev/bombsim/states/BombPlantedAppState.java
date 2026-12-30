@@ -5,11 +5,9 @@ import com.jme3.app.SimpleApplication;
 import com.jme3.app.state.AppStateManager;
 import com.jme3.app.state.BaseAppState;
 import com.jme3.asset.AssetManager;
-import com.jme3.input.InputManager;
 import com.jme3.light.PointLight;
 import com.jme3.material.Material;
 import com.jme3.math.ColorRGBA;
-import com.jme3.renderer.Camera;
 import com.jme3.scene.Geometry;
 import com.jme3.scene.Node;
 import com.jme3.texture.Texture;
@@ -19,7 +17,6 @@ import com.plovdev.bombsim.controls.BombTimerControl;
 import com.plovdev.bombsim.events.BombLoopFinished;
 import com.plovdev.bombsim.events.GlobalEventManager;
 import com.plovdev.bombsim.utils.Globals;
-import de.lessvoid.nifty.Nifty;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -46,7 +43,6 @@ public class BombPlantedAppState extends BaseAppState {
     private final Node bombNode;
     private final Geometry diod;
     private final PointLight diodLight;
-    private final Nifty nifty;
     private final BombTimerControl bombTimerControl;
 
     private final Material diodMat;
@@ -55,32 +51,27 @@ public class BombPlantedAppState extends BaseAppState {
 
     private Node rootNode;
     private SimpleApplication application;
-    private InputManager inputManager;
     private AssetManager assetManager;
-    private Camera camera;
     private AudioManager audioManager;
     private AppStateManager stateManager;
 
     private ExplosioinAppState explosioinState;
     private BombControl bombControl;
 
-    private float timeLeft = TOTAL_TIME + 1;
+    private float timeLeft = TOTAL_TIME;
     private float ticksTimer = 0.0f;
     private float secondsTimer = 0.0f;
     private int bombTimer = TOTAL_TIME;
     private float speedScaleFactor = 1f;
-    private float defuseTimeLeft = 10;
     private float callbackTimer = 0;
 
     private boolean canCallbackTriggs = false;
     private volatile boolean isActive = false;
-    private volatile boolean isNeedDefuse = false;
 
-    public BombPlantedAppState(@NonNull Node bombNode, Nifty nifty) {
+    public BombPlantedAppState(@NonNull Node bombNode) {
         this.bombNode = bombNode;
-        this.nifty = nifty;
         this.diod = (Geometry) bombNode.getChild("Diod_0");
-        this.diodLight = new PointLight(diod.getLocalTranslation(), ColorRGBA.Red.multLocal(100), 1.5f);
+        this.diodLight = new PointLight(diod.getLocalTranslation(), ColorRGBA.Red.mult(100), 1.5f);
         diodLight.setEnabled(false);
         this.diodMat = diod.getMaterial();
         this.bombTimerControl = bombNode.getControl(BombTimerControl.class);
@@ -89,9 +80,7 @@ public class BombPlantedAppState extends BaseAppState {
     @Override
     protected void initialize(@NonNull Application app) {
         this.application = (SimpleApplication) app;
-        this.inputManager = application.getInputManager();
         this.assetManager = application.getAssetManager();
-        this.camera = application.getCamera();
         this.stateManager = app.getStateManager();
         this.audioManager = stateManager.getState(AudioManager.class);
         this.explosioinState = stateManager.getState(ExplosioinAppState.class);
@@ -106,6 +95,7 @@ public class BombPlantedAppState extends BaseAppState {
     @Override
     protected void cleanup(Application application) {
         reset();
+        rootNode.removeLight(diodLight);
     }
 
     @Override
@@ -117,6 +107,7 @@ public class BombPlantedAppState extends BaseAppState {
         isActive = true;
         bombTimerControl.setEnabled(true);
         audioManager.playPlant(rootNode);
+        bombTimerControl.updateTimer(bombTimer);
     }
 
     @Override
@@ -162,8 +153,8 @@ public class BombPlantedAppState extends BaseAppState {
             secondsTimer += tpf;
             if (secondsTimer >= 1) {
                 secondsTimer = 0;
-                bombTimerControl.updateTimer(bombTimer);
                 bombTimer--;
+                bombTimerControl.updateTimer(bombTimer);
             }
 
             speedScaleFactor += 0.1f * tpf;
@@ -194,8 +185,6 @@ public class BombPlantedAppState extends BaseAppState {
         secondsTimer = 0;
         speedScaleFactor = 1;
         isActive = false;
-        isNeedDefuse = false;
-        defuseTimeLeft = 10;
         callbackTimer = 0;
         canCallbackTriggs = false;
         bombTimerControl.reset();

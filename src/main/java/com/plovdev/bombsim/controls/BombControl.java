@@ -46,7 +46,6 @@ public class BombControl extends AbstractControl {
     private float rotationY = 0;
     private float lastX, lastY;
     private boolean rotating = false;
-    private boolean dragging = false;
     private boolean buttonPressed = false;
     private String bombText;
     private Quaternion bombRotation;
@@ -63,12 +62,18 @@ public class BombControl extends AbstractControl {
     private float rotateSensitivity = PreferencesStorage.getFloat(PreferencesStorage.ROTATE_SENSITIVITY, 0.005f);
     private float zoomSensitivity = PreferencesStorage.getFloat(PreferencesStorage.ZOOM_SENSITIVITY, 0.25f);
 
+    private final ActionListener actionListener;
+    private final AnalogListener analogListener;
+
     private final CollisionResults results = new CollisionResults();
     private final Ray clickRay = new Ray();
     private final Vector3f clickPosition = new Vector3f();
     private final Vector3f clickDirection = new Vector3f();
 
+    private final Application application;
+
     public BombControl(@NonNull Application application) {
+        this.application = application;
         this.assetManager = application.getAssetManager();
         this.inputManager = application.getInputManager();
         this.stateManager = application.getStateManager();
@@ -78,32 +83,19 @@ public class BombControl extends AbstractControl {
         this.plantedAppState = stateManager.getState(BombPlantedAppState.class);
         this.audioManager = stateManager.getState(AudioManager.class);
 
-        inputManager.addMapping("Rotate", new MouseButtonTrigger(MouseInput.BUTTON_LEFT));
-        inputManager.addMapping("Drag", new MouseButtonTrigger(MouseInput.BUTTON_LEFT));
-        inputManager.addMapping("PressButton", new MouseButtonTrigger(MouseInput.BUTTON_LEFT));
-        inputManager.addMapping("ZoomIn", new MouseAxisTrigger(MouseInput.AXIS_WHEEL, false));
-        inputManager.addMapping("ZoomOut", new MouseAxisTrigger(MouseInput.AXIS_WHEEL, true));
-
-        inputManager.addListener((ActionListener) (s, b, v) -> {
+        actionListener = (s, isPressed, v) -> {
             if (!isEnabled() || !CAN_CONTROL.get()) return;
-            switch (s) {
-                case "Rotate":
-                    rotating = b;
-                    buttonPressed = b;
-                    if (rotating) {
-                        Vector2f cursor = inputManager.getCursorPosition();
-                        lastX = cursor.x;
-                        lastY = cursor.y;
-                    }
-                    break;
-                case "Drag":
-                    // TODO: make draggable in future 3.x releases, or 4.x
-                    dragging = b;
-                    break;
+            if (s.equals("BombInteract")) {
+                rotating = isPressed;
+                buttonPressed = isPressed;
+                if (isPressed) {
+                    Vector2f cursor = inputManager.getCursorPosition();
+                    lastX = cursor.x;
+                    lastY = cursor.y;
+                }
             }
-        }, "Rotate", "Drag");
-
-        inputManager.addListener((AnalogListener) (s, b, v) -> {
+        };
+        analogListener = (s, b, v) -> {
             if (!isEnabled() || !CAN_CONTROL.get()) return;
             if (s.equals("ZoomIn")) {
                 updateDistance(distance - zoomSensitivity);
@@ -112,7 +104,14 @@ public class BombControl extends AbstractControl {
                 updateDistance(distance + zoomSensitivity);
                 updateCamera();
             }
-        }, "ZoomIn", "ZoomOut");
+        };
+
+        inputManager.addMapping("BombInteract", new MouseButtonTrigger(MouseInput.BUTTON_LEFT));
+        inputManager.addMapping("ZoomIn", new MouseAxisTrigger(MouseInput.AXIS_WHEEL, false));
+        inputManager.addMapping("ZoomOut", new MouseAxisTrigger(MouseInput.AXIS_WHEEL, true));
+
+        inputManager.addListener(actionListener, "BombInteract");
+        inputManager.addListener(analogListener, "ZoomIn", "ZoomOut");
     }
 
     private void updateDistance(float newDistance) {
@@ -134,8 +133,14 @@ public class BombControl extends AbstractControl {
 
     @Override
     public void setSpatial(Spatial spatial) {
-        if (spatial != null) {
-            bombModel = (Node) spatial;
+        super.setSpatial(spatial);
+        if (spatial == null) {
+            inputManager.removeListener(actionListener);
+            inputManager.removeListener(analogListener);
+            return;
+        }
+        if (spatial instanceof Node bM) {
+            bombModel = bM;
             bombModel.addControl(textControl);
             bombTimerControl = bombModel.getControl(BombTimerControl.class);
             bombText = "";
@@ -157,7 +162,7 @@ public class BombControl extends AbstractControl {
     }
 
     @Subscribe(channel = GlobalEventManager.SENSITIVITY_CHANGE_EVENT)
-    private void updatSensitivity(@NonNull SensitivityChangeEvent event) {
+    private void updateSensitivity(@NonNull SensitivityChangeEvent event) {
         float newValue = event.getValue();
         switch (event.getSensType()) {
             case ROTATE -> this.rotateSensitivity = newValue;
@@ -178,7 +183,10 @@ public class BombControl extends AbstractControl {
             updateCamera();
         } else {
             bombText = textControl.getChars();
+            boolean isLocked = textControl.isLocked();
+            textControl.setLocked(false);
             textControl.clear();
+            textControl.setLocked(isLocked);
             if (bombModel != null) {
                 bombRotation.set(bombModel.getLocalRotation());
                 bombModel.setLocalRotation(Quaternion.IDENTITY);
@@ -293,15 +301,15 @@ public class BombControl extends AbstractControl {
             textControl.addText(label);
             textControl.setLocked(true);
         }
-        AudioNode wrong = audioManager.playTick(bombModel);
-        Globals.schedule(() -> {
+        AudioNode wrong = audioManager.playBombWrong(bombModel);
+        Globals.schedule(() -> application.enqueue(() -> {
             if (label != null) {
                 textControl.setLocked(false);
                 textControl.clear();
             }
             wrong.stop();
             bombModel.detachChild(wrong);
-        }, wrong.getAudioData().getDuration());
+        }), wrong.getAudioData().getDuration());
     }
 
     private void switchState(boolean plant) {

@@ -23,8 +23,7 @@ public final class PreferencesStorage {
     static {
         try {
             log.info("Init settings...");
-            System.setProperty("org.lwjgl.openal.dopperFactor", "0.0");
-            if (!SETTINGS.getBoolean("was-init1", false)) {
+            if (!SETTINGS.getBoolean("was-init", false)) {
                 SETTINGS.putBoolean("was-init", true);
                 loadDefault();
             } else {

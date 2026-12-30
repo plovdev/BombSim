@@ -9,10 +9,15 @@ import org.jspecify.annotations.NonNull;
 
 public final class AudioPlayerUtils {
     public static @NonNull AudioNode play(AssetManager assetManager, @NonNull Node parent, Vector3f pos, Vector3f dir, String path, AudioData.DataType type, boolean loop, float vol) {
+        AudioNode audioNode = preparePlay(assetManager, parent, pos, dir, path, type, loop, vol);
+        audioNode.play();
+        return audioNode;
+    }
+
+    public static @NonNull AudioNode preparePlay(AssetManager assetManager, @NonNull Node parent, Vector3f pos, Vector3f dir, String path, AudioData.DataType type, boolean loop, float vol) {
         AudioNode audioNode = loadSound(assetManager, pos, dir, path, type, loop, vol);
 
         parent.attachChild(audioNode);
-        audioNode.play();
         return audioNode;
     }
 
