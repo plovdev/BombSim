@@ -14,6 +14,7 @@ jpackage --type exe ^
   --java-options "-Dfile.encoding=UTF-8" ^
   --java-options "--enable-native-access=ALL-UNNAMED" ^
   --java-options "--sun-misc-unsafe-memory-access=allow" ^
+  --java-options "-splash:$APPDIR/splash-screen.png" ^
   --runtime-image sources/bombsim-runtime ^
   --license-file LICENSE ^
   --about-url "https://github.com/plovdev/BombSim" ^
